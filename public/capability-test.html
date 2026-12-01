@@ -1,0 +1,553 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI时代能力重构自测 | AI CoCreate Life · AI B School</title><style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --ink: #1a1a1a;
+    --ink-soft: #444;
+    --ink-muted: #888;
+    --bg: #faf9f7;
+    --bg-card: #ffffff;
+    --border: #e8e4dd;
+    --accent: #2d5a3d;
+    --accent-light: #e8f0ea;
+    --amber: #b5560a;
+    --amber-light: #fdf0e4;
+    --red-soft: #8b2020;
+    --red-light: #fdeaea;
+    --blue: #1a3a5c;
+    --blue-light: #e8eef5;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* Header */
+  .header {
+    background: var(--ink);
+    color: #fff;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-brand {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    opacity: 0.9;
+  }
+  .header-tag {
+    font-size: 12px;
+    opacity: 0.55;
+    letter-spacing: 0.08em;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    padding: 40px 24px 52px;
+    text-align: center;
+  }
+  .hero-label {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    opacity: 0.5;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .hero-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(22px, 5vw, 30px);
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 16px;
+  }
+  .hero-subtitle {
+    font-size: 14px;
+    opacity: 0.6;
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* Score finder */
+  .score-section {
+    max-width: 640px;
+    margin: -24px auto 0;
+    padding: 0 16px;
+    position: relative;
+    z-index: 10;
+  }
+  .score-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    border: 1px solid var(--border);
+  }
+  .score-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .score-card p {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-bottom: 20px;
+  }
+  .score-guide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .score-item {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+  .score-item:hover { border-color: var(--accent); background: var(--accent-light); }
+  .score-range {
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'Noto Serif SC', serif;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .score-name {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* How to score */
+  .how-section {
+    max-width: 640px;
+    margin: 16px auto 0;
+    padding: 0 16px;
+  }
+  .how-card {
+    background: var(--amber-light);
+    border: 1px solid #e8c898;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .how-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--amber);
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+  }
+  .score-table {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .score-pill {
+    background: #fff;
+    border: 1px solid #e8c898;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .score-pill strong { color: var(--amber); }
+
+  /* Results */
+  .results-section {
+    max-width: 640px;
+    margin: 32px auto 0;
+    padding: 0 16px;
+  }
+  .results-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Result card */
+  .result-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .result-header {
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .result-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .tag-a { background: var(--red-light); color: var(--red-soft); }
+  .tag-b { background: var(--amber-light); color: var(--amber); }
+  .tag-c { background: var(--accent-light); color: var(--accent); }
+  .tag-d { background: var(--blue-light); color: var(--blue); }
+
+  .result-score {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .result-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .result-tagline {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .result-body {
+    padding: 22px 24px;
+  }
+  .result-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+    margin-top: 20px;
+  }
+  .result-section-title:first-child { margin-top: 0; }
+
+  .result-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 4px;
+  }
+
+  .trait-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .trait-list li {
+    font-size: 14px;
+    color: var(--ink-soft);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .trait-list li::before {
+    content: '·';
+    position: absolute;
+    left: 6px;
+    color: var(--ink-muted);
+    font-size: 18px;
+    top: -2px;
+  }
+
+  .priority-box {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 10px;
+  }
+  .priority-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+    letter-spacing: 0.06em;
+  }
+  .priority-text {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .priority-text strong { color: var(--ink); font-weight: 700; }
+
+  /* CTA section */
+  .cta-section {
+    max-width: 640px;
+    margin: 8px auto 0;
+    padding: 0 16px 60px;
+  }
+  .cta-card {
+    background: var(--ink);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .cta-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .cta-card p {
+    font-size: 14px;
+    opacity: 0.65;
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+  .cta-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cta-btn {
+    display: block;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    cursor: pointer;
+    border: none;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+  .cta-btn:hover { opacity: 0.85; }
+  .cta-primary { background: #fff; color: var(--ink); }
+  .cta-secondary {
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.35);
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 8px 0;
+  }
+
+  /* Also try test 1 */
+  .also-section {
+    max-width: 640px;
+    margin: 0 auto 0;
+    padding: 0 16px;
+  }
+  .also-card {
+    background: var(--accent-light);
+    border: 1.5px solid #b8d4bc;
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  .also-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .also-card p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    line-height: 1.7;
+  }
+  .also-link {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--accent);
+    padding-bottom: 1px;
+  }
+
+  /* Anchor nav */
+  .anchor-nav {
+    display: none;
+  }
+
+  @media (max-width: 480px) {
+    .score-guide { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 32px 20px 48px; }
+    .result-name { font-size: 19px; }
+  }
+</style><style>
+[hidden]{display:none!important}body{margin:0;background:#f4f7f5;color:#22352a;font-family:system-ui,sans-serif}main{max-width:780px;margin:auto;padding:24px 16px}header,section.panel,fieldset{background:white;border:1px solid #dce5de;border-radius:14px;padding:22px;margin:0 0 18px}h1{font-size:clamp(24px,5vw,34px)}h2{font-size:22px}p{line-height:1.7}fieldset{min-width:0}legend{font-weight:700;padding:0 6px;line-height:1.6}label.choice{display:flex;gap:12px;align-items:flex-start;padding:12px;margin:8px 0;border:1px solid #dce5de;border-radius:8px;line-height:1.6;cursor:pointer}input[type=radio]{flex:none;accent-color:#285940;margin-top:5px}label.choice:has(input:checked){background:#e6f1e9;border-color:#285940}select{display:block;width:100%;padding:12px;margin:8px 0 18px;font:inherit}button,.action{display:inline-block;background:#285940;color:white;border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #226cb8;outline-offset:3px}progress{width:100%;accent-color:#285940}.muted{color:#52675a;font-size:14px}footer{padding:20px 0;line-height:1.8}.results-section{padding:0!important;margin:0!important;max-width:none!important}.result-card{margin:16px 0!important}@media print{#assessment-form,button,.action,header,footer{display:none!important}main{max-width:none;padding:0}.result-card{break-inside:auto;box-shadow:none!important}}
+</style></head><body><main><header><p>AI COCREATE LIFE · AI B SCHOOL</p><h1>AI时代能力重构自测</h1><p>这不是测试你“懂多少AI工具”。这12道题，每一道都是一个真实场景，帮助你反思目前的能力发展状态。没有标准答案，请选择你在现实中最可能的做法，而不是你认为“应该”的做法。</p><p>免费 · 约4分钟 · 无需注册</p><p class="muted">开发预览：本页仅在浏览器计算结果，不向后台发送答题数据或联系方式。</p></header>
+<form id="assessment-form"><section class="panel"><h2>了解你的现实情况</h2><label for="role">你目前更接近哪种身份？</label><select id="role" required><option value="">请选择</option><option>家长（关注孩子教育和家庭发展）</option><option>职场人士或专业人士</option><option>创业者或自由职业者</option><option>学生</option><option>其他</option></select><label for="need">你现在最想解决的问题是？（选填）</label><select id="need"><option value="">暂不选择</option><option>孩子在AI时代怎么发展</option><option>我自己的职业方向和能力升级</option><option>如何真正把AI用进工作或学习</option><option>家庭整体如何应对AI时代的变化</option><option>暂时还没有明确问题，先看看</option></select><p id="progress-label" role="status">已完成 0 / 12 道题</p><progress id="progress" max="12" value="0" aria-label="答题进度"></progress></section>
+<fieldset><legend>1. 孩子（或你自己）花了大量时间准备一件事，但你开始感觉方向可能不对。你最可能的做法是：</legend><label class="choice"><input type="radio" name="q0" value="1" required><span>A. 继续做完。既然已经投入了，中途放弃太可惜。</span></label><label class="choice"><input type="radio" name="q0" value="2" required><span>B. 感到焦虑，但不知道该继续还是停止，先拖着看看。</span></label><label class="choice"><input type="radio" name="q0" value="3" required><span>C. 暂停下来，认真想一想：继续的代价和不继续的代价，哪个更大。</span></label><label class="choice"><input type="radio" name="q0" value="4" required><span>D. 系统评估后，如果方向错了，就果断停止，同时想清楚下一步。</span></label></fieldset><fieldset><legend>2. AI给了你一个建议，听起来很有道理。你的第一反应是：</legend><label class="choice"><input type="radio" name="q1" value="1" required><span>A. 直接按建议做。AI分析的比我全面。</span></label><label class="choice"><input type="radio" name="q1" value="2" required><span>B. 觉得有道理，但心里有点不确定，可能会问问身边的人。</span></label><label class="choice"><input type="radio" name="q1" value="3" required><span>C. 先想一想：这个建议适不适合我的具体情况？有没有它没考虑到的地方？</span></label><label class="choice"><input type="radio" name="q1" value="4" required><span>D. 把建议当作一个参考，同时主动识别：这个方案在我的现实里，哪里可能出问题。</span></label></fieldset><fieldset><legend>3. 你或家人面对一个重要决定，但感觉“乱”，不知道该怎么想。你通常会：</legend><label class="choice"><input type="radio" name="q2" value="1" required><span>A. 先找人问，或者上网搜，看看别人怎么说。</span></label><label class="choice"><input type="radio" name="q2" value="2" required><span>B. 反复想，但越想越乱，最后先放一放。</span></label><label class="choice"><input type="radio" name="q2" value="3" required><span>C. 试着把这个“乱”写下来，整理成几个具体问题，然后一个一个来。</span></label><label class="choice"><input type="radio" name="q2" value="4" required><span>D. 先问自己：“这里面，真正需要我做决定的核心问题是什么？”把它找出来再动。</span></label></fieldset><fieldset><legend>4. 你用AI查一个重要问题，但AI给的答案感觉和你想要的不一样。你会：</legend><label class="choice"><input type="radio" name="q3" value="1" required><span>A. 换一个关键词再搜，或者换个AI试试。</span></label><label class="choice"><input type="radio" name="q3" value="2" required><span>B. 接受这个答案，可能是我问的方式不对。</span></label><label class="choice"><input type="radio" name="q3" value="3" required><span>C. 重新想一想：我最想知道的到底是什么？然后换一种方式问。</span></label><label class="choice"><input type="radio" name="q3" value="4" required><span>D. 把问题拆开，分几个层次问，直到AI真正回答了我需要的核心部分。</span></label></fieldset><fieldset><legend>5. 今天你有一份需要思考和判断的工作，你会怎么用AI？</legend><label class="choice"><input type="radio" name="q4" value="1" required><span>A. 基本不用，这种事还是自己想比较放心。</span></label><label class="choice"><input type="radio" name="q4" value="2" required><span>B. 让AI帮我写个初稿或列个框架，然后看看有没有用。</span></label><label class="choice"><input type="radio" name="q4" value="3" required><span>C. 先自己想清楚思路，再让AI帮我补充细节、检查遗漏、比较选项。</span></label><label class="choice"><input type="radio" name="q4" value="4" required><span>D. 我有一套固定流程：哪些步骤交给AI先做，哪些步骤必须我来把关，已经比较熟练了。</span></label></fieldset><fieldset><legend>6. AI帮你完成了一个任务，交出来的内容有80分。你会：</legend><label class="choice"><input type="radio" name="q5" value="1" required><span>A. 直接用，80分够了，省时间。</span></label><label class="choice"><input type="radio" name="q5" value="2" required><span>B. 大概看一遍，改几个明显的地方，然后用。</span></label><label class="choice"><input type="radio" name="q5" value="3" required><span>C. 认真核查：哪些地方是对的，哪些地方需要修改，哪些地方AI判断不了需要我决定。</span></label><label class="choice"><input type="radio" name="q5" value="4" required><span>D. 不只是修改这一次，还会想：我下次怎么给AI更好的指令，让它下次直接给到90分。</span></label></fieldset><fieldset><legend>7. 孩子（或你自己）面临一个方向选择，比如该不该参加某个活动、选哪个专业、要不要转型。你通常怎么想这个问题？</legend><label class="choice"><input type="radio" name="q6" value="1" required><span>A. 主要看这件事本身值不值得做，或者性价比高不高。</span></label><label class="choice"><input type="radio" name="q6" value="2" required><span>B. 会考虑几个因素，比如时间成本、结果可能性，但有时候顾此失彼。</span></label><label class="choice"><input type="radio" name="q6" value="3" required><span>C. 会把这个选择放在更大的框架里看：它对长期方向有没有帮助？和其他事情是否冲突？</span></label><label class="choice"><input type="radio" name="q6" value="4" required><span>D. 会从多个维度一起考虑：时间、方向、能力、家庭、心理状态，试着找到最平衡的路径。</span></label></fieldset><fieldset><legend>8. 你看到一篇关于AI时代的文章，觉得很有道理，但不知道怎么用到自己身上。你通常：</legend><label class="choice"><input type="radio" name="q7" value="1" required><span>A. 收藏，以后再看。（但通常不会再看）</span></label><label class="choice"><input type="radio" name="q7" value="2" required><span>B. 觉得有启发，和身边的人说说，但没有后续行动。</span></label><label class="choice"><input type="radio" name="q7" value="3" required><span>C. 想一想：这个观点，有没有一个地方可以直接用在我现在的问题上？</span></label><label class="choice"><input type="radio" name="q7" value="4" required><span>D. 主动把这个观点和你正在处理的问题连起来，试着转化成一个具体判断或行动。</span></label></fieldset><fieldset><legend>9. 你上个月尝试了一种新方法（学习、工作、育儿都算），结果不太理想。你通常怎么应对？</legend><label class="choice"><input type="radio" name="q8" value="1" required><span>A. 算了，可能这个方法不适合我，放弃。</span></label><label class="choice"><input type="radio" name="q8" value="2" required><span>B. 有点沮丧，不太清楚哪里出了问题，先暂停一下。</span></label><label class="choice"><input type="radio" name="q8" value="3" required><span>C. 想一想：是方法本身的问题，还是我用的方式不对？找到原因再决定要不要继续。</span></label><label class="choice"><input type="radio" name="q8" value="4" required><span>D. 做一个简短复盘：什么有效，什么无效，下一次我会改哪一个环节，然后继续试。</span></label></fieldset><fieldset><legend>10. AI和相关工具更新很快，你觉得自己跟上变化的方式是：</legend><label class="choice"><input type="radio" name="q9" value="1" required><span>A. 基本没在跟，等稳定了再说。</span></label><label class="choice"><input type="radio" name="q9" value="2" required><span>B. 偶尔看看新闻或视频，但没有系统学习。</span></label><label class="choice"><input type="radio" name="q9" value="3" required><span>C. 遇到具体需要的时候会主动学，解决了问题就掌握了。</span></label><label class="choice"><input type="radio" name="q9" value="4" required><span>D. 我有一个相对固定的习惯：定期了解新变化，然后判断哪些值得我投入时间，哪些可以忽略。</span></label></fieldset><fieldset><legend>11. 家里（或团队里）有一个长期要做的事情，比如孩子的学习计划、工作项目、家庭财务。你目前的状态是：</legend><label class="choice"><input type="radio" name="q10" value="1" required><span>A. 基本靠临时应对，需要的时候想，不需要的时候不管。</span></label><label class="choice"><input type="radio" name="q10" value="2" required><span>B. 有大致方向，但执行不稳定，经常因为各种原因中断。</span></label><label class="choice"><input type="radio" name="q10" value="3" required><span>C. 有相对清晰的计划，能坚持执行，但遇到变化时需要重新调整。</span></label><label class="choice"><input type="radio" name="q10" value="4" required><span>D. 有一套能持续运转的系统，即使遇到变化，系统本身也能相对稳定地调整和继续。</span></label></fieldset><fieldset><legend>12. 如果让你帮家人或同事提升某项能力（比如更好地用AI），你会：</legend><label class="choice"><input type="radio" name="q11" value="1" required><span>A. 说不太清楚怎么帮，这很难教。</span></label><label class="choice"><input type="radio" name="q11" value="2" required><span>B. 把自己知道的方法告诉他，但效果不确定。</span></label><label class="choice"><input type="radio" name="q11" value="3" required><span>C. 先了解他现在的情况，再根据他的具体问题给建议。</span></label><label class="choice"><input type="radio" name="q11" value="4" required><span>D. 帮他建立一个可以持续运转的方法，而不是单次指导，让他能自己继续。</span></label></fieldset>
+<button type="submit">查看我的免费报告</button></form>
+<section id="report" hidden aria-labelledby="report-title"><section class="panel"><h2 id="report-title" tabindex="-1">你的AI时代能力重构画像</h2><p id="score" role="status"></p><p class="muted">本结果基于你的自我报告及预设评分规则，用于个人发展反思，不是临床心理诊断或客观能力认证。</p></section><div class="results-section">
+  
+
+  <!-- Level A -->
+  <div class="result-card" hidden id="level-a">
+    <div class="result-header">
+      <div class="result-tag tag-a">层级一</div>
+      <div class="result-score">12–23分</div>
+      <div class="result-name">旧能力惯性区</div>
+      <div class="result-tagline">你不是不努力，而是还在用旧方式应对新世界。</div>
+    </div>
+    <div class="result-body">
+      <div class="result-section-title">你现在的状态</div>
+      <p class="result-desc">你可能已经知道AI很重要，但在真实的工作、学习或家庭决策中，还没有完成能力升级。你更容易先找答案，而不是先定义问题；把AI当工具，而不是协作对象；面对变化时感到焦虑，却不知从哪里开始。</p>
+      <p class="result-desc">这很正常——因为大多数人从来没有系统训练过AI时代真正需要的能力。</p>
+
+      <div class="result-section-title">你容易遇到的问题</div>
+      <ul class="trait-list">
+        <li>知道很多道理，但不知道先做什么</li>
+        <li>把"学工具"误当成"能力升级"</li>
+        <li>容易焦虑，但焦虑停留在情绪层面，不容易变成行动</li>
+      </ul>
+
+      <div class="result-section-title">你最值得优先重构的三项能力</div>
+      <ul class="trait-list">
+        <li>问题定义能力：把"我很乱"变成一个可以回答的具体问题</li>
+        <li>基本判断力：区分"听起来对"和"真正适合我"</li>
+        <li>初步人机协作意识：AI不是答案机，是需要你引导的协作对象</li>
+      </ul>
+
+      <div class="priority-box">
+        <div class="priority-label">你的下一步</div>
+        <div class="priority-text">先别急着追更多工具。你更需要先看清：<strong>AI时代到底改变了什么，人最该先训练什么能力。</strong>参加一场说明讲座，是现在最适合你的一步。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level B -->
+  <div class="result-card" hidden id="level-b">
+    <div class="result-header">
+      <div class="result-tag tag-b">层级二</div>
+      <div class="result-score">24–32分</div>
+      <div class="result-name">工具使用起步区</div>
+      <div class="result-tagline">你已经开始变了，但还没有形成稳定的新能力结构。</div>
+    </div>
+    <div class="result-body">
+      <div class="result-section-title">你现在的状态</div>
+      <p class="result-desc">你已经愿意接触AI，也做过一些尝试。但你目前更像是：会用一点，但不成系统；学了一些，但比较零散；知道要变，但不清楚先练什么。你不是没有开始，而是正处在"起步但未成形"的阶段。</p>
+
+      <div class="result-section-title">你容易遇到的问题</div>
+      <ul class="trait-list">
+        <li>工具接触不少，但方法还不稳定——今天会用，明天又不用了</li>
+        <li>知识在增加，判断却未必同步增强</li>
+        <li>热情和焦虑并存，容易在"想升级"和"越学越乱"之间反复</li>
+      </ul>
+
+      <div class="result-section-title">你最值得优先重构的三项能力</div>
+      <ul class="trait-list">
+        <li>提问与问题定义能力：AI能不能帮到你，取决于你能不能把问题说清楚</li>
+        <li>判断与筛选能力：AI时代最大风险是被"像答案"的东西带着走</li>
+        <li>稳定的人机协作方法：形成几个固定习惯，而不是零散使用</li>
+      </ul>
+
+      <div class="priority-box">
+        <div class="priority-label">你的下一步</div>
+        <div class="priority-text">你现在最需要的，不是继续零散尝试，而是把改变<strong>组织成一套稳定方法</strong>。参加一场讲座，或预约一次能力重构诊断。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level C -->
+  <div class="result-card" hidden id="level-c">
+    <div class="result-header">
+      <div class="result-tag tag-c">层级三</div>
+      <div class="result-score">33–40分</div>
+      <div class="result-name">人机协作成长区</div>
+      <div class="result-tagline">你已经不只是使用AI，而是在开始与AI协作。</div>
+    </div>
+    <div class="result-body">
+      <div class="result-section-title">你现在的状态</div>
+      <p class="result-desc">你已经明显进入AI时代的新能力结构。你不只是知道工具存在，而是开始在真实任务中使用AI，具备一定的判断意识、任务拆解能力和协作意识。你的问题不再是"懂不懂AI"，而是"如何把能力进一步系统化"。</p>
+
+      <div class="result-section-title">你容易遇到的问题</div>
+      <ul class="trait-list">
+        <li>会用，但还偏个人化，还没有把方法固定成可复用的流程</li>
+        <li>协作能力有了，但组织能力还在成长中</li>
+        <li>容易停在"效率提升"，还没完全进入"价值重构"</li>
+      </ul>
+
+      <div class="result-section-title">你最值得优先升级的三项能力</div>
+      <ul class="trait-list">
+        <li>系统化能力：把零散的"会用"升级为固定的"会组织完成"</li>
+        <li>组织智能能力：从"自己会用"升级为"能带动家庭或团队一起进入新系统"</li>
+        <li>复杂任务重组能力：拆开、重组、分配给不同智能体完成</li>
+      </ul>
+
+      <div class="priority-box">
+        <div class="priority-label">你的下一步</div>
+        <div class="priority-text">你已经过了先建立认知的阶段，<strong>更适合一次能力重构诊断</strong>，根据你的现实场景做具体升级。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level D -->
+  <div class="result-card" hidden id="level-d">
+    <div class="result-header">
+      <div class="result-tag tag-d">层级四</div>
+      <div class="result-score">41–48分</div>
+      <div class="result-name">智能组织者区</div>
+      <div class="result-tagline">你已经具备成为AI时代"智能组织者"的基础。</div>
+    </div>
+    <div class="result-body">
+      <div class="result-section-title">你现在的状态</div>
+      <p class="result-desc">你已经超出"学工具"的层面，更接近能够判断、整合、协作，并逐步组织人、AI、工具和流程共同创造价值的人。未来真正稀缺的，不只是个人能干，而是能组织更高层次智能系统的人——你正在走向这里。</p>
+
+      <div class="result-section-title">你容易遇到的问题</div>
+      <ul class="trait-list">
+        <li>个人能力强，但还需要把能力转化为可复制、可协同的系统</li>
+        <li>需要从"会组织"走向"会引导"——让别人也能跟上</li>
+        <li>能力还没有完全连接到长期事业、家庭系统或更大的价值容器</li>
+      </ul>
+
+      <div class="result-section-title">你最值得强化的三项能力</div>
+      <ul class="trait-list">
+        <li>长期系统设计能力：把个人能力转成长期可持续的系统</li>
+        <li>协作放大能力：让更多人、工具、流程协同起来</li>
+        <li>价值创造路径能力：把能力明确连接到家庭、事业或项目</li>
+      </ul>
+
+      <div class="priority-box">
+        <div class="priority-label">你的下一步</div>
+        <div class="priority-text">你不再需要基础认知类内容，更适合<strong>高阶诊断或共创项目</strong>——把你的能力放进更大的价值系统中。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="panel"><h2>发展能力，也需要了解自己的优势</h2><p>另一项免费测评《AI时代发展倾向测试》帮助你认识人格倾向与发展优势。两项测评互相补充。</p><a class="action" href="/">做第一测</a> <button type="button" id="edit">返回检查或修改答案</button> <button type="button" id="print">打印或保存报告</button><p><a href="https://www.aibschool.us">了解 AI B School</a></p></section></section>
+<footer>James Wang/王青平<br>联系邮箱：<a href="mailto:jw1127@hotmail.com">jw1127@hotmail.com</a><br>微信：wangqingping_us<br><a href="https://www.aicocreatelife.com">AI CoCreate Life</a> · <a href="https://www.aibschool.us">AI B School</a></footer></main><script>
+"use strict";
+const form=document.getElementById("assessment-form"),report=document.getElementById("report");
+function answers(){return Array.from({length:12},(_,i)=>Number(form.querySelector('input[name="q'+i+'"]:checked')?.value||0));}
+function classify(total){return total<=23?"a":total<=32?"b":total<=40?"c":"d";}
+form.addEventListener("change",()=>{const count=answers().filter(Boolean).length;document.getElementById("progress").value=count;document.getElementById("progress-label").textContent="已完成 "+count+" / 12 道题";});
+form.addEventListener("submit",e=>{e.preventDefault();const a=answers();if(a.some(v=>!Number.isInteger(v)||v<1||v>4))return;const total=a.reduce((s,v)=>s+v,0);document.querySelectorAll(".result-card").forEach(c=>c.hidden=c.id!=="level-"+classify(total));document.getElementById("score").textContent="你的总分："+total+" / 48";form.hidden=true;report.hidden=false;document.getElementById("report-title").focus();window.scrollTo(0,0);});
+document.getElementById("edit").addEventListener("click",()=>{report.hidden=true;form.hidden=false;window.scrollTo(0,0);document.getElementById("role").focus();});
+document.getElementById("print").addEventListener("click",()=>window.print());
+</script></body></html>

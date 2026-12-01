@@ -476,7 +476,7 @@
         <div class="header">
             <div class="brand-en">AI COCREATE LIFE</div>
             <h1>AI共创人生</h1>
-            <p>专业性格评估测试</p>
+            <p>AI时代个人发展双测</p>
         </div>
 
         <div style="margin:18px 20px 0;text-align:center"><a href="/events/2026-11-19" style="display:block;padding:14px;border-radius:10px;background:#e8f4fb;color:#174e6d;text-decoration:none;font-weight:700">📖 11月19日公益交流会回顾：《AI时代，我的路在何方？》 →</a></div>
@@ -489,14 +489,14 @@
         <div class="content">
             <!-- 介绍和开始按钮 -->
             <div class="intro-section" id="introSection">
-                <h2>🌟 AI时代能力测试与发展分析</h2>
-                <p style="font-size: 0.85em; color: #888; font-style: italic;">AI-powered personality and capability assessment platform</p>
-                <p>30道科学问题，5分钟深度测试</p>
+                <h2>AI时代个人发展双测</h2>
+                <p style="font-size: 0.85em; color: #888; font-style: italic;">AI CoCreate Life · AI B School</p>
+                <p>第一测：AI时代发展倾向测试 · 30道题 · 约5分钟</p>
                 <p>立即了解您在AI时代的性格优势和发展方向</p>
                 <p style="margin-top: 20px; font-size: 0.9em; color: #999;">
-                    ✓ 无需注册 ✓ 立即开始 ✓ 免费预览结果
+                    两项测评免费 · 无需注册 · 即时结果
                 </p>
-                <button class="start-btn" onclick="startTest()">开始免费测试</button>
+                <button class="start-btn" onclick="startTest()">开始第一测</button><p style="margin-top:14px"><a href="/capability-test.html" style="display:block;background:#285940;color:white;padding:14px;border-radius:8px;text-decoration:none">开始第二测：AI时代能力重构自测（12题 · 约4分钟）</a></p>
             </div>
             
             <!-- 测试表单 -->
@@ -519,105 +519,21 @@
                     <!-- 维度预览将动态填充 -->
                 </div>
                 
-                <!-- CTA区域 -->
-                <div class="cta-section">
-                   <h3>🎉 你已完成第一测！</h3>
-<p style="color:#666; margin-bottom:20px; line-height:1.7;">
-    选择你的下一步：
-</p>
-<a href="https://forms.gle/edYauJpGgupLvvzp9"
-   style="display:block; background:#2d5a3d; color:#fff; text-align:center;
-          padding:16px 20px; border-radius:8px; text-decoration:none;
-          font-weight:700; font-size:15px; margin-bottom:14px;">
-    继续做第二测：看清你的能力缺口 →
-</a>
-<div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
-    <input type="text" id="userWechat2" placeholder="留下微信号，免费领取完整报告"
-           style="flex:1; padding:12px; border:1.5px solid #ddd; border-radius:8px; font-size:14px;">
-    <button onclick="submitWechat2()"
-            style="background:#1a1a1a; color:#fff; border:none; padding:12px 16px;
-                   border-radius:8px; font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap;">
-        免费领取
-    </button>
-</div>
-<p style="font-size:13px; color:#999; text-align:center;">
-    完整报告包含：深度维度解析 · AI时代发展建议 · 王博士专业点评
-</p>
-                </div>
+                <p style="margin:16px 0">本结果基于自我报告和预设评分规则，用于个人发展参考，不是临床诊断或能力认证。</p>
+                <div id="assessmentActions"></div>
+                <p><a href="/capability-test.html" style="display:block;background:#285940;color:white;padding:14px;border-radius:8px;text-align:center;text-decoration:none">参加第二测：AI时代能力重构自测 →</a></p>
             </div>
         </div>
 
         <div class="site-footer">
             <div class="brand-en">AI COCREATE LIFE</div>
-            <div>AI共创人生</div>
+            <div>AI共创人生</div><div>James Wang/王青平 · <a href="mailto:jw1127@hotmail.com">jw1127@hotmail.com</a> · 微信：wangqingping_us</div>
             <div style="margin-top: 6px; font-size: 0.9em; color: #aaa;">&copy; 2026 AI B School</div>
         </div>
     </div>
     
-    <!-- 支付弹窗 -->
-    <div class="payment-modal" id="paymentModal">
-        <div class="payment-form">
-<h3>🎉 你已完成第一测！</h3>
-<p style="text-align: center; color: #666; margin-bottom: 24px; line-height: 1.7;">
-    选择你的下一步：
-</p>
-<a href="https://forms.gle/edYauJpGgupLvvzp9" 
-   style="display:block; background:#2d5a3d; color:#fff; text-align:center; 
-          padding:14px 20px; border-radius:8px; text-decoration:none; 
-          font-weight:700; font-size:15px; margin-bottom:12px;">
-    继续做第二测：看清你的能力缺口 →
-</a>
-<div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
-    <input type="text" id="userWechat" placeholder="留下微信号，免费领取完整报告" 
-           style="flex:1; padding:12px; border:1.5px solid #ddd; border-radius:8px; font-size:14px;">
-    <button onclick="submitWechat()" 
-            style="background:#1a1a1a; color:#fff; border:none; padding:12px 16px; 
-                   border-radius:8px; font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap;">
-        免费领取
-    </button>
-</div>
-<div class="close-modal" onclick="closePaymentModal()">稍后再说</div>
-        </div>
-    </div>
-
+    <script src="/assessment-actions.js"></script>
     <script>
- function submitWechat() {
-    const wechat = document.getElementById('userWechat').value.trim();
-    if (!wechat) { alert('请输入微信号'); return; }
-    fetch('/api/save-wechat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ wechat, source: '弹窗', scores: testScores })
-    });
-    closePaymentModal();
-    alert('已收到！我们会尽快通过微信联系您发送完整报告。');
-}
-function submitWechat2() {
-    const wechat = document.getElementById('userWechat2').value.trim();
-    if (!wechat) { alert('请输入微信号'); return; }
-    const savedScores = JSON.parse(sessionStorage.getItem('userScores') || '{}');
-    
-    // 第一个请求：通知James
-    fetch('/api/save-wechat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ wechat, source: '结果页', scores: savedScores })
-    });
-    
-    // 第二个请求：生成报告发到James邮箱
-    fetch('/api/send-report', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-            email: 'jwang1127@gmail.com',
-            name: wechat, 
-            scores: savedScores 
-        })
-    });
-    
-    alert('已收到！我们会尽快通过微信联系您发送完整报告。');
-}
-
         const questions = [
             {text: "在职业转型过程中，我更倾向于通过社交网络和人脉来寻找新机会", dimension: "extraversion", reverse: false},
             {text: "当面对AI等新技术时，我喜欢与他人讨论和分享学习心得", dimension: "extraversion", reverse: false},
@@ -774,7 +690,7 @@ function submitWechat2() {
             });
 
             testScores = scores;
-            sessionStorage.setItem('userScores', JSON.stringify(scores));
+            
             showPreviewResults(scores);
         }
 
@@ -799,12 +715,7 @@ function submitWechat2() {
                     </div>
                     <div class="score-bar"><div class="score-fill" style="width: ${scores.openness}%"></div></div>
                     <div class="preview-text">${getShortDescription('openness', scores.openness)}</div>
-                    <div class="blurred-content">
-                        <p style="color: #999;">深度分析内容、AI时代建议、具体案例...</p>
-                        <div class="blur-overlay">
-                            <span class="unlock-badge">🔒 解锁完整分析</span>
-                        </div>
-                    </div>
+                    
                 </div>
 
                 <div class="dimension-preview">
@@ -814,12 +725,7 @@ function submitWechat2() {
                     </div>
                     <div class="score-bar"><div class="score-fill" style="width: ${scores.conscientiousness}%"></div></div>
                     <div class="preview-text">${getShortDescription('conscientiousness', scores.conscientiousness)}</div>
-                    <div class="blurred-content">
-                        <p style="color: #999;">深度分析内容、AI时代建议、具体案例...</p>
-                        <div class="blur-overlay">
-                            <span class="unlock-badge">🔒 解锁完整分析</span>
-                        </div>
-                    </div>
+                    
                 </div>
 
                 <div class="dimension-preview">
@@ -829,12 +735,7 @@ function submitWechat2() {
                     </div>
                     <div class="score-bar"><div class="score-fill" style="width: ${scores.agreeableness}%"></div></div>
                     <div class="preview-text">${getShortDescription('agreeableness', scores.agreeableness)}</div>
-                    <div class="blurred-content">
-                        <p style="color: #999;">深度分析内容、AI时代建议、具体案例...</p>
-                        <div class="blur-overlay">
-                            <span class="unlock-badge">🔒 解锁完整分析</span>
-                        </div>
-                    </div>
+                    
                 </div>
 
                 <div class="dimension-preview">
@@ -844,12 +745,7 @@ function submitWechat2() {
                     </div>
                     <div class="score-bar"><div class="score-fill" style="width: ${scores.extraversion}%"></div></div>
                     <div class="preview-text">${getShortDescription('extraversion', scores.extraversion)}</div>
-                    <div class="blurred-content">
-                        <p style="color: #999;">深度分析内容、AI时代建议、具体案例...</p>
-                        <div class="blur-overlay">
-                            <span class="unlock-badge">🔒 解锁完整分析</span>
-                        </div>
-                    </div>
+                    
                 </div>
                 
                 <div class="dimension-preview">
@@ -859,16 +755,12 @@ function submitWechat2() {
                     </div>
                     <div class="score-bar"><div class="score-fill" style="width: ${100 - scores.neuroticism}%"></div></div>
                     <div class="preview-text">${getShortDescription('emotionalStability', 100 - scores.neuroticism)}</div>
-                    <div class="blurred-content">
-                        <p style="color: #999;">深度分析内容、AI时代建议、具体案例...</p>
-                        <div class="blur-overlay">
-                            <span class="unlock-badge">🔒 解锁完整分析</span>
-                        </div>
-                    </div>
+                    
                 </div>
             `;
             
             document.getElementById('dimensionsPreview').innerHTML = dimensionsHTML;
+            mountAssessmentActions(document.getElementById('assessmentActions'),()=>({answers:questions.map((_,i)=>currentAnswers[i])}),'personality');
             
             // 滚动到结果
             document.getElementById('previewResults').scrollIntoView({ behavior: 'smooth' });
@@ -934,60 +826,6 @@ function submitWechat2() {
             return descriptions[dimension]?.[level] || "您在这个维度展现独特特质";
         }
 
-        function showPaymentModal() {
-            document.getElementById('paymentModal').classList.add('active');
-        }
-
-        function closePaymentModal() {
-            document.getElementById('paymentModal').classList.remove('active');
-        }
-
-        async function processPayment() {
-            const email = document.getElementById('userEmail').value.trim();
-            const name = document.getElementById('userName').value.trim();
-            
-            if (!email || !name) {
-                alert('请填写邮箱和姓名');
-                return;
-            }
-            
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                alert('请输入有效的邮箱地址');
-                return;
-            }
-            
-            try {
-                const response = await fetch('/api/create-stripe-payment', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        product_name: '详细性格分析报告',
-                        description: 'AI共创人生 - 个性化分析报告',
-                        amount: 1900,
-                        email: email,
-                        name: name,
-                        age_group: '未指定',
-                        product_type: 'report',
-                        scores: testScores,
-                        base_url: window.location.origin
-                    })
-                });
-                
-                const result = await response.json();
-                
-                if (result.success) {
-                    window.location.href = result.url;
-                } else {
-                    alert('创建支付失败，请重试或联系客服');
-                }
-            } catch (error) {
-                console.error('支付创建失败:', error);
-                alert('网络错误，请稍后重试');
-            }
-        }
     </script>
 </body>
 </html>

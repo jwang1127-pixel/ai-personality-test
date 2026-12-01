@@ -7,6 +7,10 @@
     "api/send-report.js": {
       "memory": 1024,
       "maxDuration": 60
+    },
+    "api/assessment-v2.js": {
+      "memory": 1024,
+      "maxDuration": 60
     }
   },
   "routes": [

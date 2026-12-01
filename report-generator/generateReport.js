@@ -610,6 +610,11 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
         .text('您的个性是您的基础，而非限制。利用这些洞察来发挥优势并培养新能力。\nYour personality is your foundation, not your limitation. Use these insights to build on your strengths and develop new capabilities.', 
               { lineGap: 4 });
 
+      newPageIfNeeded(150);
+      doc.moveDown(1);
+      doc.font('ChineseBold').fontSize(12).fillColor(colors.primary).text('继续探索 / Continue your development');
+      doc.font('Chinese').fontSize(10).fillColor(colors.text).text('欢迎参加第二项免费测评：AI时代能力重构自测。\nhttps://www.aicocreatelife.com/capability-test.html\n本报告基于自我报告及预设评分规则，仅供个人发展参考，不是临床诊断或客观能力认证。\nJames Wang/王青平\nAI COCREATE LIFE · AI B SCHOOL\n邮箱：jw1127@hotmail.com\n微信：wangqingping_us\nwww.aicocreatelife.com · www.aibschool.us', {lineGap:4});
+ 
       // ============ 统一添加页码（在 doc.end() 之前） ============
       const pageCount = doc.bufferedPageRange().count;
       

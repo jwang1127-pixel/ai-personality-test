@@ -1,7 +1,8 @@
 const https = require('https');
+const event = require('../lib/event-config');
 
 const ALLOWED_IDENTITIES = new Set(['家长','中学生／大学生','职场人士','创业者','其他']);
-const ALLOWED_TOPICS = new Set(['学业与大学升学','竞赛与企业实习','就业与职场转型','创业与AI商业项目','AI时代的人生方向']);
+const ALLOWED_TOPICS = new Set(event.topics);
 const trim = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : '';
 function airtableRequest(method, path, key, body) {
   return new Promise((resolve, reject) => {
@@ -41,8 +42,8 @@ function sendOrganizerNotification({name, submittedAt, testMode}) {
     from, to: [to], subject,
     text: [
       testMode ? '这是系统测试记录，不是真实报名。' : '网站收到一份新的活动报名申请。',
-      '活动：AI时代，我的路在何方？',
-      '时间：2026年11月19日 10:00–11:30',
+      '活动：' + event.title + ' (' + event.id + ')',
+      '时间：' + event.date + ' ' + event.time,
       '报名者：' + name,
       '提交时间（UTC）：' + submittedAt,
       '请登录 Airtable → AI Personality Test Data → Event Registrations 查看详情。',
@@ -76,8 +77,10 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'same-origin');
-  res.setHeader('Allow', 'POST');
+  res.setHeader('Allow', 'GET, POST');
+  if(req.method==='GET') return res.status(200).json({...event, opens: event.opens===true && !!event.date && !!event.time && process.env.VERCEL_ENV==='production'});
   if (req.method !== 'POST') return res.status(405).json({error:'仅接受POST报名请求'});
+  if(event.opens!==true || !event.date || !event.time || process.env.VERCEL_ENV!=='production') return res.status(409).json({error:'本场活动尚未开放报名。'});
   const origin = req.headers.origin;
   const host = req.headers.host;
   if (origin) {
@@ -91,6 +94,7 @@ module.exports = async (req, res) => {
   if (req.body && JSON.stringify(req.body).length > 8192) return res.status(413).json({error:'提交内容过长'});
   const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
   if (trim(body.website, 200)) return res.status(200).json({success:true,message:'报名申请已收到。'});
+  if(body.eventId !== event.id) return res.status(400).json({error:'活动编号不匹配，请刷新报名页面。'});
   const name = trim(body.name, 80), email = trim(body.email, 254).toLowerCase();
   const wechat = trim(body.wechat, 100), grade = trim(body.grade, 50), question = trim(body.question, 1500);
   const identity = trim(body.identity, 40);
@@ -108,13 +112,13 @@ module.exports = async (req, res) => {
   const basePath = '/v0/' + encodeURIComponent(base) + '/' + encodeURIComponent(table);
   try {
     // Advisory duplicate check. Concurrent submissions may still race; confirm/edit in Airtable.
-    const formula = '{Email}=' + JSON.stringify(email);
+    const formula = 'AND(LOWER({Email})=' + JSON.stringify(email) + ',{Event ID}=' + JSON.stringify(event.id) + ')';
     const lookupPath = basePath + '?maxRecords=1&filterByFormula=' + encodeURIComponent(formula);
     const existing = await airtableRequest('GET', lookupPath, key);
-    if (existing.records && existing.records.length) return res.status(200).json({success:true,message:'这个邮箱已有报名申请，我们将按原申请联系您。'});
+    if (existing.records && existing.records.length) return res.status(200).json({success:true,message:'这个邮箱已有本场活动报名申请，我们将按原申请联系您。'});
     const submittedAt = new Date().toISOString();
     const created = await airtableRequest('POST', basePath, key, {records:[{fields:{
-      Name:name, Email:email, WeChat:wechat, Identity:identity, Grade:grade,
+      'Event ID':event.id, Name:name, Email:email, WeChat:wechat, Identity:identity, Grade:grade,
       Topics:topics.join(', '), Question:question, Status:'Pending', Consent:'Yes',
       Source:'aicocreatelife.com/events', SubmittedAt:submittedAt, NotificationStatus:'Not Sent'
     }}]});

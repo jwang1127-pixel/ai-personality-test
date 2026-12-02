@@ -1,7 +1,9 @@
 const https = require('https');
+const event = require('../lib/event-config');
+const {rpc,hash,namespace}=require('../lib/operation-control');
 
 const ALLOWED_IDENTITIES = new Set(['家长','中学生／大学生','职场人士','创业者','其他']);
-const ALLOWED_TOPICS = new Set(['学业与大学升学','竞赛与企业实习','就业与职场转型','创业与AI商业项目','AI时代的人生方向']);
+const ALLOWED_TOPICS = new Set(event.topics);
 const trim = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : '';
 function airtableRequest(method, path, key, body) {
   return new Promise((resolve, reject) => {
@@ -19,7 +21,7 @@ function airtableRequest(method, path, key, body) {
       response.on('end', () => {
         let parsed;
         try { parsed = JSON.parse(text); } catch (_) { return reject(new Error('Invalid storage response')); }
-        if (response.statusCode < 200 || response.statusCode >= 300) return reject(new Error('Storage request failed: ' + response.statusCode));
+        if (response.statusCode < 200 || response.statusCode >= 300) {const e=new Error('Storage request failed');e.providerStatus=response.statusCode;return reject(e);}
         resolve(parsed);
       });
     });
@@ -36,13 +38,13 @@ function sendOrganizerNotification({name, submittedAt, testMode}) {
   const from = process.env.FROM_EMAIL;
   const to = process.env.ADMIN_EMAIL;
   if (!token || !from || !to) return Promise.reject(new Error('Notification mail settings are missing'));
-  const subject = (testMode ? '[测试] ' : '') + 'AI CoCreate Life：收到新的活动报名申请';
+  const subject = (testMode ? '[测试] ' : '') + 'AI CoCreate Life：收到新的活动报名申请 · ' + event.id;
   const payload = JSON.stringify({
     from, to: [to], subject,
     text: [
       testMode ? '这是系统测试记录，不是真实报名。' : '网站收到一份新的活动报名申请。',
-      '活动：AI时代，我的路在何方？',
-      '时间：2026年11月19日 10:00–11:30',
+      '活动：' + event.title + ' (' + event.id + ')',
+      '时间：' + event.date + ' ' + event.time,
       '报名者：' + name,
       '提交时间（UTC）：' + submittedAt,
       '请登录 Airtable → AI Personality Test Data → Event Registrations 查看详情。',
@@ -76,14 +78,22 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'same-origin');
-  res.setHeader('Allow', 'POST');
+  res.setHeader('Allow', 'GET, POST');
+  if(req.method==='GET'){
+   const configured=event.opens===true&&!!event.date&&!!event.time&&process.env.VERCEL_ENV==='production';
+   if(!configured)return res.status(200).json({...event,opens:false,full:false});
+   try{const capacity=await rpc('get_event_capacity',{p_namespace:namespace(),p_event_id:event.id});return res.status(200).json({...event,opens:capacity.opens===true,full:capacity.full===true,capacity:capacity.capacity});}
+   catch{return res.status(503).json({error:'报名暂不可用'});}
+ }
   if (req.method !== 'POST') return res.status(405).json({error:'仅接受POST报名请求'});
+  if(event.opens!==true || !event.date || !event.time || process.env.VERCEL_ENV!=='production') return res.status(409).json({error:'本场活动尚未开放报名。'});
   const origin = req.headers.origin;
   const host = req.headers.host;
+  if (!origin) return res.status(403).json({error:'请求来源无效'});
   if (origin) {
     let originHost;
     try { originHost = new URL(origin).host; } catch (_) { return res.status(403).json({error:'请求来源无效'}); }
-    if (originHost !== host) return res.status(403).json({error:'请从活动报名网页提交申请'});
+    if (originHost !== host || new URL(origin).protocol !== 'https:') return res.status(403).json({error:'请从活动报名网页提交申请'});
   }
   if (!String(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) return res.status(415).json({error:'请使用报名网页提交申请'});
   const size = Number(req.headers['content-length'] || 0);
@@ -91,6 +101,7 @@ module.exports = async (req, res) => {
   if (req.body && JSON.stringify(req.body).length > 8192) return res.status(413).json({error:'提交内容过长'});
   const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
   if (trim(body.website, 200)) return res.status(200).json({success:true,message:'报名申请已收到。'});
+  if(body.eventId !== event.id) return res.status(400).json({error:'活动编号不匹配，请刷新报名页面。'});
   const name = trim(body.name, 80), email = trim(body.email, 254).toLowerCase();
   const wechat = trim(body.wechat, 100), grade = trim(body.grade, 50), question = trim(body.question, 1500);
   const identity = trim(body.identity, 40);
@@ -106,20 +117,38 @@ module.exports = async (req, res) => {
   const table = process.env.EVENT_AIRTABLE_TABLE_ID;
   if (!key || !base || !table) return res.status(503).json({error:'报名服务尚未开放，请稍后再试。'});
   const basePath = '/v0/' + encodeURIComponent(base) + '/' + encodeURIComponent(table);
+  let reservationId=null;let writeAttempted=false;let storageConfirmed=false;
+  const finalize=(status,recordId=null)=>rpc('finalize_event_seat',{p_namespace:namespace(),p_event_id:event.id,p_reservation_id:reservationId,p_record_id:recordId,p_status:status});
   try {
-    // Advisory duplicate check. Concurrent submissions may still race; confirm/edit in Airtable.
-    const formula = '{Email}=' + JSON.stringify(email);
+    // Database is the authority for capacity; existing Airtable records can be reconciled without a second registration.
+    const formula = 'AND(LOWER({Email})=' + JSON.stringify(email) + ',{Event ID}=' + JSON.stringify(event.id) + ')';
     const lookupPath = basePath + '?maxRecords=1&filterByFormula=' + encodeURIComponent(formula);
     const existing = await airtableRequest('GET', lookupPath, key);
-    if (existing.records && existing.records.length) return res.status(200).json({success:true,message:'这个邮箱已有报名申请，我们将按原申请联系您。'});
+    const seat=await rpc('reserve_event_seat',{p_namespace:namespace(),p_event_id:event.id,p_email_hash:hash(email,'event-email')});
+    if(seat.decision==='closed')return res.status(409).json({error:'本场活动尚未开放报名。'});
+    if(seat.decision==='full')return res.status(409).json({full:true,error:'本场活动报名名额已满，感谢您的关注！'});
+    if(seat.decision==='duplicate')return res.status(200).json({success:true,message:'报名申请已收到！席位尚待确认，我们将通过邮箱通知活动安排。'});
+    if(seat.decision==='processing')return res.status(409).json({error:'该申请正在核对，请勿重复提交；如有疑问请联系主办方。'});
+    if(seat.decision!=='allowed'||!seat.reservationId)throw Error('seat unavailable');
+    reservationId=seat.reservationId;
+    if(existing.records&&existing.records.length&&String(existing.records[0].fields?.Status||'').toLowerCase()!=='cancelled'&&String(existing.records[0].fields?.Status||'').toLowerCase()!=='canceled'){
+      storageConfirmed=true;
+      if(!await finalize('pending',existing.records[0].id))throw Error('seat reconciliation required');
+      return res.status(200).json({success:true,message:'报名申请已收到！席位尚待确认，我们将通过邮箱通知活动安排。'});
+    }
     const submittedAt = new Date().toISOString();
-    const created = await airtableRequest('POST', basePath, key, {records:[{fields:{
-      Name:name, Email:email, WeChat:wechat, Identity:identity, Grade:grade,
+    writeAttempted=true;
+    const cancelled=existing.records?.[0];
+    const created = await airtableRequest(cancelled?'PATCH':'POST', basePath, key, {records:[{...(cancelled?{id:cancelled.id}:{}),fields:{
+      'Event ID':event.id, Name:name, Email:email, WeChat:wechat, Identity:identity, Grade:grade,
       Topics:topics.join(', '), Question:question, Status:'Pending', Consent:'Yes',
       Source:'aicocreatelife.com/events', SubmittedAt:submittedAt, NotificationStatus:'Not Sent'
     }}]});
     const recordId = created.records && created.records[0] && created.records[0].id;
-    // Email is a best-effort side effect. Saving the registration is the source of truth.
+    if(!recordId)throw Error('storage outcome unconfirmed');
+    storageConfirmed=true;
+    if(!await finalize('pending',recordId))throw Error('seat reconciliation required');
+    // Email is a best-effort side effect; only a confirmed stored registration triggers notification.
     let notificationStatus = 'Failed';
     try {
       await sendOrganizerNotification({
@@ -139,7 +168,9 @@ module.exports = async (req, res) => {
     }
     return res.status(201).json({success:true,message:'报名申请已收到！席位尚待确认，我们将通过邮箱通知活动安排。'});
   } catch (error) {
-    console.error('Event registration storage failure:', error.message);
+    if(reservationId&&!storageConfirmed&&(!writeAttempted||(error.providerStatus>=400&&error.providerStatus<500&&error.providerStatus!==408&&error.providerStatus!==409))){try{await finalize('cancelled');}catch{console.error('Event reservation release unconfirmed');}}
+    else if(reservationId)console.error('Event reservation retained for reconciliation');
+    console.error('Event registration service failure');
     return res.status(502).json({error:'报名服务暂时不可用，请稍后再试。'});
   }
 };

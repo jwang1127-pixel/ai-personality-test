@@ -10,6 +10,7 @@ export const config = {
 };
 
 export default async (req, res) => {
+  if (process.env.VERCEL_ENV !== 'production' || !process.env.STRIPE_WEBHOOK_SECRET) return res.status(503).json({error:'Legacy payment webhook unavailable'});
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }

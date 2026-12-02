@@ -189,11 +189,11 @@ developmentTips: "1. 在给予与自我照顾之间找平衡，避免倦怠\n2. 
 },
 neuroticism: {
 name: "情绪稳定性",
-description: "你的情绪调节能力和压力韧性",
+description: "自我报告的情绪稳定倾向（N维度反向表达）",
 segments: {
 veryLow: {
 range: [0, 20],
-title: "高度敏感型",
+title: "较强压力敏感倾向",
 coreTraits: "你深刻体验情绪，对压力反应强烈。你具有情感意识和同理心，能够敏锐地察觉他人的情绪变化。你的情绪世界丰富而复杂，对环境刺激高度敏感。你可能容易被负面事件影响，需要更多时间从挫折中恢复。你的敏感性既是挑战也是礼物。",
 specificBehaviors: "你需要情绪处理时间和支持性环境。你注意到细微情绪线索，能够深度理解他人感受。你可能在高压环境中感到不堪重负，需要定期休息和恢复。你对批评较为敏感，可能需要更多的正面反馈和鼓励。你在情绪安全的环境中表现最佳。",
 aiAdvantages: "你的敏感性帮助识别AI系统的人性影响和情感智能需求。你能够预见AI可能对用户情绪的影响，设计更人性化的体验。你的同理心使你成为AI伦理讨论的重要声音，确保技术考虑人类情感需求。你善于评估AI对工作场所心理健康的影响。",
@@ -201,7 +201,7 @@ developmentTips: "1. 建立压力管理工具包，包括冥想、运动、创�
 },
 low: {
 range: [21, 40],
-title: "适度敏感型",
+title: "较敏感倾向",
 coreTraits: "你体验正常的情绪反应，但可能被重大压力影响。你能够在大多数情况下保持情绪平衡，但在高强度时期可能感到挑战。你的情绪恢复能力正常，通常能够从挫折中反弹，虽然可能需要一些时间。你认识到情绪管理的重要性，正在发展相关技能。",
 specificBehaviors: "你能很好地管理大多数情况，但在高强度时期后需要恢复。你可能在面对多重压力时感到不堪重负，需要主动管理压力源。你对批评有一定敏感度，但能够理性处理。你在支持性环境中表现更好，压力过大时可能需要额外支持。",
 aiAdvantages: "你在AI项目管理中平衡情感意识与分析思维。你能够识别团队成员在AI转型中的情绪需求，同时保持项目焦点。你的适度敏感性使你成为团队中的情感温度计，帮助领导者理解团队状态。你善于在AI实施的技术要求和人性考虑之间找到平衡。",
@@ -209,7 +209,7 @@ developmentTips: "1. 发展应对策略，建立个人压力管理系统\n2. 建
 },
 moderate: {
 range: [41, 60],
-title: "平衡稳定型",
+title: "中间范围倾向",
 coreTraits: "你有良好的情绪调节能力和正常的压力反应。你能够合理恢复，在大多数情况下保持平衡。你的情绪韧性使你能够应对工作和生活中的常见压力源。你认识到何时需要支持，并能够主动寻求帮助。你的情绪稳定性为你的专业表现提供了坚实基础。",
 specificBehaviors: "你平静地处理大多数挑战，但知道何时需要支持。你能够在压力下保持表现，虽然可能不是你的最佳状态。你从挫折中恢复的速度合理，能够从经验中学习。你能够管理多个压力源，虽然可能需要有意识的努力。你在正常工作压力下表现稳定。",
 aiAdvantages: "你在AI实施的压力下保持稳定表现。你能够在AI项目的不确定性中保持镇定，为团队提供情绪稳定的锚点。你的平衡情绪使你能够在AI转型的高压环境中做出理性决策。你善于评估AI项目中的风险，既不过度焦虑也不过于乐观。",
@@ -217,7 +217,7 @@ developmentTips: "1. 继续建立韧性，通过定期实践强化应对能力\n
 },
 high: {
 range: [61, 80],
-title: "高度稳定型",
+title: "较稳定倾向",
 coreTraits: "你情绪韧性强，能很好地处理压力。你在挑战中保持镇定，展现出色的情绪调节能力。你很少被压力事件困扰，能够快速恢复平衡。你的情绪稳定性使你成为团队在困难时期的支柱。你能够在压力下保持清晰思考和有效行动。",
 specificBehaviors: "你是危机中的冷静存在。你快速从挫折中恢复，保持积极和建设性态度。你能够在高压环境中保持高水平表现，甚至可能在挑战中更加兴奋。你对批评的反应理性，能够客观评估反馈。你的稳定性使他人感到安心和信任。",
 aiAdvantages: "你能够领导AI项目度过不确定性，管理高风险实施。你的情绪稳定性使你能够在AI转型的动荡中为团队提供方向和信心。你善于处理AI项目中的意外挫折，保持团队士气和专注。你能够在AI相关的高压决策中保持清晰判断。",
@@ -225,7 +225,7 @@ developmentTips: "1. 支持他人的情绪需求，利用你的稳定性帮助�
 },
 veryHigh: {
 range: [81, 100],
-title: "卓越稳定型",
+title: "较强平静倾向",
 coreTraits: "你拥有卓越的情绪稳定性和压力韧性。你在压力下毫不动摇，展现出非凡的情绪控制力。你很少经历焦虑或负面情绪，即使在极端压力下也能保持冷静。你的情绪稳定性是你最大的优势之一，使你能够在最具挑战性的环境中表现出色。",
 specificBehaviors: "你是风暴中的磐石。你在危机中保持视角和清晰决策，为团队提供稳定的领导。你对压力的反应极其理性，几乎不会被情绪淹没。你快速从任何挫折中反弹，保持前进动力。你的稳定性可能使你成为组织中处理高压项目和危机的首选人物。",
 aiAdvantages: "你能够管理关键AI系统，在极端压力下做出明智决策。你的卓越稳定性使你能够领导高风险的AI创新项目，在不确定性中保持战略清晰。你善于在AI相关危机中保持冷静，做出关键决策。你能够承受AI转型带来的巨大压力，同时支持团队保持信心。",
@@ -382,8 +382,13 @@ const DERIVED_INDICES = {
 };
 
 // 计算衍生指数
+// Raw N is 20–100 (mean of 1–5 items × 20); reverse on the same scale.
+function toEmotionalStability(n) {
+  if (!Number.isFinite(n) || n < 20 || n > 100) throw new RangeError("Invalid neuroticism score");
+  return 120 - n;
+}
 function calculateDerivedIndices(scores) {
-  const emotionalStability = 100 - scores.neuroticism;
+  const emotionalStability = toEmotionalStability(scores.neuroticism);
   
   return {
     human_value: Math.round(
@@ -398,13 +403,13 @@ function calculateDerivedIndices(scores) {
       (scores.agreeableness * 0.15) + 
       (scores.extraversion * 0.10)
     ),
-    entrepreneurship: Math.round(
+    entrepreneurship: Math.max(0, Math.min(100, Math.round(
       (scores.openness * 0.35) + 
       (scores.conscientiousness * 0.25) + 
       (scores.extraversion * 0.20) + 
       (emotionalStability * 0.15) + 
       (scores.agreeableness * -0.05)
-    )
+    )))
   };
 }
 
@@ -439,7 +444,8 @@ function getIndexInterpretation(indexKey, score) {
     developmentZh: interpretation.developmentZh
   };
 }
-module.exports = { 
+module.exports = {
+  toEmotionalStability, 
   CONTENT_LIBRARY, 
   DERIVED_INDICES,
   getContentSegment,

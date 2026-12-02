@@ -74,6 +74,7 @@ const payload={eventId:activeEvent.id,name:fd.get('name'),email:fd.get('email'),
 try{
 const response=await fetch('/api/event-register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
 const data=await response.json().catch(()=>({}));
+if(data.full){activeEvent.opens=false;document.getElementById('registrationPanel').hidden=true;const notice=document.getElementById('eventNotice');notice.hidden=false;notice.querySelector('h2').textContent='本场活动名额已满';notice.querySelector('p').textContent='感谢您的关注，报名已自动停止。';return;}
 if(!response.ok)throw new Error(data.error||'暂时无法提交，请稍后再试。');
 result.className='notice ok';result.textContent=data.message||'报名申请已收到，我们将联系您确认。';form.reset();
 }catch(err){result.className='notice error';result.textContent=err.message||'网络异常，请稍后重试。'}

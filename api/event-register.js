@@ -131,14 +131,15 @@ module.exports = async (req, res) => {
     if(seat.decision==='processing')return res.status(409).json({error:'该申请正在核对，请勿重复提交；如有疑问请联系主办方。'});
     if(seat.decision!=='allowed'||!seat.reservationId)throw Error('seat unavailable');
     reservationId=seat.reservationId;
-    if(existing.records&&existing.records.length){
+    if(existing.records&&existing.records.length&&String(existing.records[0].fields?.Status||'').toLowerCase()!=='cancelled'&&String(existing.records[0].fields?.Status||'').toLowerCase()!=='canceled'){
       storageConfirmed=true;
       if(!await finalize('pending',existing.records[0].id))throw Error('seat reconciliation required');
       return res.status(200).json({success:true,message:'报名申请已收到！席位尚待确认，我们将通过邮箱通知活动安排。'});
     }
     const submittedAt = new Date().toISOString();
     writeAttempted=true;
-    const created = await airtableRequest('POST', basePath, key, {records:[{fields:{
+    const cancelled=existing.records?.[0];
+    const created = await airtableRequest(cancelled?'PATCH':'POST', basePath, key, {records:[{...(cancelled?{id:cancelled.id}:{}),fields:{
       'Event ID':event.id, Name:name, Email:email, WeChat:wechat, Identity:identity, Grade:grade,
       Topics:topics.join(', '), Question:question, Status:'Pending', Consent:'Yes',
       Source:'aicocreatelife.com/events', SubmittedAt:submittedAt, NotificationStatus:'Not Sent'

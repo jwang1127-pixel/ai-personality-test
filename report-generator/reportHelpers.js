@@ -6,8 +6,8 @@ function generateCareerRecommendations(scores) {
       titleZh: 'AI 研究科学家',
       titleEn: 'AI Research Scientist',
       match: Math.round((scores.openness * 0.4 + scores.conscientiousness * 0.3 + (100 - scores.neuroticism) * 0.3) / 10) * 10,
-      descriptionZh: '您的创新思维和严谨态度使您非常适合AI前沿研究',
-      descriptionEn: 'Your innovative thinking and rigorous approach make you well-suited for cutting-edge AI research',
+      descriptionZh: '如果您对研究感兴趣，可探索创新思维与严谨方法在AI研究中的应用',
+      descriptionEn: 'If research interests you, explore how creative thinking and rigorous methods apply to AI research.',
       aiImpactZh: '领导AI突破性研究项目',
       aiImpactEn: 'Lead breakthrough AI research projects',
       skills: ['Deep Learning', 'Research Methodology', 'Python']
@@ -17,8 +17,8 @@ function generateCareerRecommendations(scores) {
       titleZh: '产品经理',
       titleEn: 'Product Manager',
       match: Math.round((scores.extraversion * 0.3 + scores.agreeableness * 0.3 + scores.conscientiousness * 0.4) / 10) * 10,
-      descriptionZh: '您的沟通能力和组织能力使您擅长协调团队和推动项目',
-      descriptionEn: 'Your communication and organizational skills make you excel at coordinating teams and driving projects',
+      descriptionZh: '如果您喜欢协调和组织工作，可通过真实项目探索产品管理',
+      descriptionEn: 'If you enjoy coordination and organization, explore product management through real projects.',
       aiImpactZh: '使用AI洞察优化产品决策',
       aiImpactEn: 'Use AI insights to optimize product decisions',
       skills: ['Strategic Planning', 'Communication', 'Data Analysis']
@@ -28,8 +28,8 @@ function generateCareerRecommendations(scores) {
       titleZh: '数据科学家',
       titleEn: 'Data Scientist',
       match: Math.round((scores.openness * 0.3 + scores.conscientiousness * 0.4 + (100 - scores.neuroticism) * 0.3) / 10) * 10,
-      descriptionZh: '您的分析思维和技术能力使您在数据驱动决策中表现出色',
-      descriptionEn: 'Your analytical thinking and technical abilities enable you to excel in data-driven decision making',
+      descriptionZh: '如果您对数据感兴趣，可通过学习和实践探索数据驱动的决策工作',
+      descriptionEn: 'If data interests you, explore data-driven decision making through study and practice.',
       aiImpactZh: '利用AI和ML构建预测模型',
       aiImpactEn: 'Leverage AI and ML to build predictive models',
       skills: ['Statistics', 'Machine Learning', 'SQL']

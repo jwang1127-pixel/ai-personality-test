@@ -1,3 +1,4 @@
+const { toEmotionalStability } = require('./contentLibrary');
 // 职业推荐生成器（双语版本）
 function generateCareerRecommendations(scores) {
   const careers = [
@@ -5,7 +6,7 @@ function generateCareerRecommendations(scores) {
       title: 'AI Research Scientist / AI 研究科学家',
       titleZh: 'AI 研究科学家',
       titleEn: 'AI Research Scientist',
-      match: Math.round((scores.openness * 0.4 + scores.conscientiousness * 0.3 + (100 - scores.neuroticism) * 0.3) / 10) * 10,
+      match: Math.round((scores.openness * 0.4 + scores.conscientiousness * 0.3 + toEmotionalStability(scores.neuroticism) * 0.3) / 10) * 10,
       descriptionZh: '如果您对研究感兴趣，可探索创新思维与严谨方法在AI研究中的应用',
       descriptionEn: 'If research interests you, explore how creative thinking and rigorous methods apply to AI research.',
       aiImpactZh: '领导AI突破性研究项目',
@@ -27,7 +28,7 @@ function generateCareerRecommendations(scores) {
       title: 'Data Scientist / 数据科学家',
       titleZh: '数据科学家',
       titleEn: 'Data Scientist',
-      match: Math.round((scores.openness * 0.3 + scores.conscientiousness * 0.4 + (100 - scores.neuroticism) * 0.3) / 10) * 10,
+      match: Math.round((scores.openness * 0.3 + scores.conscientiousness * 0.4 + toEmotionalStability(scores.neuroticism) * 0.3) / 10) * 10,
       descriptionZh: '如果您对数据感兴趣，可通过学习和实践探索数据驱动的决策工作',
       descriptionEn: 'If data interests you, explore data-driven decision making through study and practice.',
       aiImpactZh: '利用AI和ML构建预测模型',

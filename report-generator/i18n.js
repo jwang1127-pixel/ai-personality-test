@@ -23,8 +23,8 @@ const translations = {
       emoji: '🤝'
     },
     neuroticism: {
-      en: 'Neuroticism',
-      zh: '神经质（情绪稳定性）',
+      en: 'Emotional Stability',
+      zh: '情绪稳定性（N维度反向表达）',
       emoji: '🧘'
     }
   },
@@ -53,7 +53,7 @@ const translations = {
     conscientiousness: '组织能力和目标导向程度',
     extraversion: '从外部互动中获取能量',
     agreeableness: '合作态度和共情水平',
-    neuroticism: '情绪调节能力和压力韧性'
+    neuroticism: '自我报告中的平静倾向（N维度反向表达）'
   },
 
   // 分析页标题

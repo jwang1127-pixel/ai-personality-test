@@ -1,5 +1,6 @@
 const https = require('https');
 const event = require('../lib/event-config');
+const TEST_PREVIEW=process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='events-v2-e2e';
 
 const ALLOWED_IDENTITIES = new Set(['家长','中学生／大学生','职场人士','创业者','其他']);
 const ALLOWED_TOPICS = new Set(event.topics);
@@ -78,9 +79,9 @@ module.exports = async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'same-origin');
   res.setHeader('Allow', 'GET, POST');
-  if(req.method==='GET') return res.status(200).json({...event, opens: event.opens===true && !!event.date && !!event.time && process.env.VERCEL_ENV==='production'});
+  if(req.method==='GET') return res.status(200).json({...event, opens: event.opens===true && !!event.date && !!event.time && TEST_PREVIEW});
   if (req.method !== 'POST') return res.status(405).json({error:'仅接受POST报名请求'});
-  if(event.opens!==true || !event.date || !event.time || process.env.VERCEL_ENV!=='production') return res.status(409).json({error:'本场活动尚未开放报名。'});
+  if(event.opens!==true || !event.date || !event.time || !TEST_PREVIEW) return res.status(409).json({error:'本场活动尚未开放报名。'});
   const origin = req.headers.origin;
   const host = req.headers.host;
   if (!origin) return res.status(403).json({error:'请求来源无效'});
@@ -95,6 +96,7 @@ module.exports = async (req, res) => {
   if (req.body && JSON.stringify(req.body).length > 8192) return res.status(413).json({error:'提交内容过长'});
   const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
   if (trim(body.website, 200)) return res.status(200).json({success:true,message:'报名申请已收到。'});
+  if(body.email!=='events-v2-e2e-20261202@example.com'||body.name!=='NOTIFICATION TEST v2 E2E 20261202')return res.status(403).json({error:'仅接受指定内部测试资料'});
   if(body.eventId !== event.id) return res.status(400).json({error:'活动编号不匹配，请刷新报名页面。'});
   const name = trim(body.name, 80), email = trim(body.email, 254).toLowerCase();
   const wechat = trim(body.wechat, 100), grade = trim(body.grade, 50), question = trim(body.question, 1500);
@@ -121,7 +123,7 @@ module.exports = async (req, res) => {
     const created = await airtableRequest('POST', basePath, key, {records:[{fields:{
       'Event ID':event.id, Name:name, Email:email, WeChat:wechat, Identity:identity, Grade:grade,
       Topics:topics.join(', '), Question:question, Status:'Pending', Consent:'Yes',
-      Source:'aicocreatelife.com/events', SubmittedAt:submittedAt, NotificationStatus:'Not Sent'
+      Source:'INTERNAL E2E TEST — NOT REAL REGISTRATION', AdminNotes:'Synthetic test; exclude from attendance and trademark evidence', SubmittedAt:submittedAt, NotificationStatus:'Not Sent'
     }}]});
     const recordId = created.records && created.records[0] && created.records[0].id;
     // Email is a best-effort side effect. Saving the registration is the source of truth.

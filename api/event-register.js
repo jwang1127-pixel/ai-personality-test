@@ -37,7 +37,7 @@ function sendOrganizerNotification({name, submittedAt, testMode}) {
   const from = process.env.FROM_EMAIL;
   const to = process.env.ADMIN_EMAIL;
   if (!token || !from || !to) return Promise.reject(new Error('Notification mail settings are missing'));
-  const subject = (testMode ? '[测试] ' : '') + 'AI CoCreate Life：收到新的活动报名申请';
+  const subject = (testMode ? '[测试] ' : '') + 'AI CoCreate Life：收到新的活动报名申请 · ' + event.id;
   const payload = JSON.stringify({
     from, to: [to], subject,
     text: [
@@ -83,10 +83,11 @@ module.exports = async (req, res) => {
   if(event.opens!==true || !event.date || !event.time || process.env.VERCEL_ENV!=='production') return res.status(409).json({error:'本场活动尚未开放报名。'});
   const origin = req.headers.origin;
   const host = req.headers.host;
+  if (!origin) return res.status(403).json({error:'请求来源无效'});
   if (origin) {
     let originHost;
     try { originHost = new URL(origin).host; } catch (_) { return res.status(403).json({error:'请求来源无效'}); }
-    if (originHost !== host) return res.status(403).json({error:'请从活动报名网页提交申请'});
+    if (originHost !== host || new URL(origin).protocol !== 'https:') return res.status(403).json({error:'请从活动报名网页提交申请'});
   }
   if (!String(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) return res.status(415).json({error:'请使用报名网页提交申请'});
   const size = Number(req.headers['content-length'] || 0);
@@ -115,7 +116,7 @@ module.exports = async (req, res) => {
     const formula = 'AND(LOWER({Email})=' + JSON.stringify(email) + ',{Event ID}=' + JSON.stringify(event.id) + ')';
     const lookupPath = basePath + '?maxRecords=1&filterByFormula=' + encodeURIComponent(formula);
     const existing = await airtableRequest('GET', lookupPath, key);
-    if (existing.records && existing.records.length) return res.status(200).json({success:true,message:'这个邮箱已有本场活动报名申请，我们将按原申请联系您。'});
+    if (existing.records && existing.records.length) return res.status(200).json({success:true,message:'报名申请已收到！席位尚待确认，我们将通过邮箱通知活动安排。'});
     const submittedAt = new Date().toISOString();
     const created = await airtableRequest('POST', basePath, key, {records:[{fields:{
       'Event ID':event.id, Name:name, Email:email, WeChat:wechat, Identity:identity, Grade:grade,

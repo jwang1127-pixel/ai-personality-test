@@ -6,6 +6,7 @@ const {
   CONTENT_LIBRARY, 
   DERIVED_INDICES,
   getContentSegment,
+  toEmotionalStability,
   calculateDerivedIndices,
   getIndexInterpretation
 } = require('./contentLibrary');
@@ -283,7 +284,7 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
         { titleZh: '    2. 尽责性维度', titleEn: '    2. Conscientiousness Dimension', page: 6 },
         { titleZh: '    3. 外向性维度', titleEn: '    3. Extraversion Dimension', page: 7 },
         { titleZh: '    4. 宜人性维度', titleEn: '    4. Agreeableness Dimension', page: 8 },
-        { titleZh: '    5. 情绪敏感性维度', titleEn: '    5. Neuroticism Dimension', page: 9 },
+        { titleZh: '    5. 情绪稳定性维度', titleEn: '    5. Emotional Stability Dimension', page: 9 },
         { titleZh: 'III. 职业探索方向', titleEn: 'III. Career Exploration', page: 10 },
         { titleZh: 'IV. 综合指数分析', titleEn: 'IV. Comprehensive Indices Analysis', page: 11 },
         { titleZh: 'V. 30天发展计划', titleEn: 'V. 30-Day Development Plan', page: 14 },
@@ -327,18 +328,19 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
         { key: 'conscientiousness', zh: '尽责性', en: 'Conscientiousness' },
         { key: 'extraversion', zh: '外向性', en: 'Extraversion' },
         { key: 'agreeableness', zh: '宜人性', en: 'Agreeableness' },
-        { key: 'neuroticism', zh: '情绪敏感性', en: 'Neuroticism' }
+        { key: 'neuroticism', zh: '情绪稳定性', en: 'Emotional Stability' }
       ];
 
-      const scores = traits.map(t => (userData.scores && userData.scores[t.key]) || 50);
+      
 
       doc.font('Chinese').fontSize(12).fillColor(colors.text)
-        .text('以下是您的 Big Five 人格维度得分概览，每个维度反映了自我报告中的特质倾向。情绪敏感性分数越高，表示对压力及负面情绪的敏感倾向越强。', 
+        .text('以下是您的 Big Five 人格维度得分概览，每个维度反映了自我报告中的特质倾向。情绪稳定性为N维度反向表达（120−N），分数越高表示自我报告中较平静的倾向。各维度为20—100分，不是百分位或能力等级。', 
               { align: 'left', lineGap: 4 });
       doc.moveDown(2);
 
       traits.forEach((trait, i) => {
-        const score = (userData.scores && userData.scores[trait.key]) || 0;
+        const rawScore = userData.scores?.[trait.key] ?? 60;
+        const score = trait.key === 'neuroticism' ? toEmotionalStability(rawScore) : rawScore;
         const segment = getContentSegment(trait.key, score);
         
         doc.font('ChineseBold').fontSize(13).fillColor(colors.text)
@@ -371,7 +373,7 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
         { zh: '尽责性', en: 'Conscientiousness', desc: '组织能力和目标导向程度' },
         { zh: '外向性', en: 'Extraversion', desc: '从外部互动中获取能量的程度' },
         { zh: '宜人性', en: 'Agreeableness', desc: '合作态度和共情水平' },
-        { zh: '情绪敏感性', en: 'Neuroticism', desc: '对压力及负面情绪的敏感倾向' }
+        { zh: '情绪稳定性', en: 'Emotional Stability', desc: '自我报告中的平静倾向（N维度反向表达）' }
       ];
 
       dimensionData.forEach((dim, i) => {
@@ -394,7 +396,8 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
 
       // ============ 详细维度分析 ============
       traits.forEach((trait) => {
-        const score = (userData.scores && userData.scores[trait.key]) || 50;
+        const rawScore = userData.scores?.[trait.key] ?? 60;
+        const score = trait.key === 'neuroticism' ? toEmotionalStability(rawScore) : rawScore;
         const dimension = CONTENT_LIBRARY.dimensions[trait.key];
         
         if (!dimension) return;

@@ -250,28 +250,35 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
         doc.font('Helvetica');
       }
 
-      // ============ 封面 ============
+      // ============ 封面：保留原始商标图样 ============
       newPage();
-      doc.font('ChineseBold').fontSize(32).fillColor(colors.primary)
-        .text('个性报告', { align: 'center' });
-      doc.moveDown(0.3);
-      doc.fontSize(22).fillColor(colors.secondary)
-        .text('Personality Report', { align: 'center' });
-      doc.moveDown(1);
-      doc.font('ChineseBold').fontSize(13).fillColor(colors.primary).text('AI COCREATE LIFE | AI B SCHOOL', {align:'center'});
+      const leftMark = path.join(__dirname, '../public/brand/ai-cocreate-life.png');
+      const rightMark = path.join(__dirname, '../public/brand/ai-b-school.png');
+      doc.image(leftMark, 68, 52, {fit:[205,116],align:'center',valign:'center'});
+      doc.image(rightMark, 322, 52, {fit:[205,116],align:'center',valign:'center'});
+      doc.moveTo(50, 184).lineTo(doc.page.width-50,184).lineWidth(1).strokeColor(colors.border).stroke();
+      doc.x=50;doc.y=212;
+      doc.font('ChineseBold').fontSize(25).fillColor(colors.primary).text('AI时代人格与发展测评报告',{align:'center'});
+      doc.moveDown(0.4);
+      doc.font('Chinese').fontSize(15).fillColor(colors.secondary).text('Personality & Personal Development\nAssessment Report for the AI Era',{align:'center',lineGap:3});
+      doc.moveDown(1.5);
+      doc.font('ChineseBold').fontSize(12).fillColor(colors.text).text('AI时代个人发展在线自测服务',{align:'center'});
+      doc.font('Chinese').fontSize(10).text('Online Self-Assessment for Personal Development',{align:'center'});
+      doc.moveDown(0.6);
+      doc.fontSize(11).text('由 AI COCREATE LIFE 与 AI B SCHOOL 提供',{align:'center'});
+      doc.fontSize(9).text('Provided by AI COCREATE LIFE and AI B SCHOOL',{align:'center'});
       doc.moveDown(2);
-      
-      doc.font('Chinese').fontSize(14).fillColor(colors.text)
-        .text(`姓名：${userData.name || '未填写'}`, { align: 'center' });
+      doc.fontSize(13).text('姓名：'+(userData.name||'测评者'),{align:'center'});
       doc.moveDown(0.5);
-      doc.text(`日期：${userData.date || new Date().toLocaleDateString()}`, { align: 'center' });
-      doc.moveDown(4);
-      
-      doc.fontSize(12).fillColor(colors.lightText)
-        .text('本报告基于 OCEAN 人格模型，为您呈现全面的个性特征分析、', { align: 'center' });
-      doc.text('职业探索方向和个性化发展计划。', { align: 'center' });
-      doc.moveDown(1);
-      doc.fontSize(10).text('基于自我报告与预设规则，仅供个人发展参考。内容描述可能的倾向，不是临床诊断、能力认证或职业适配预测。', {align:'center',lineGap:3});
+      doc.fontSize(11).text('报告日期：'+(userData.date||new Date().toLocaleDateString('zh-CN')),{align:'center'});
+      doc.fontSize(10).fillColor(colors.lightText).text('Version 2.1',{align:'center'});
+      doc.moveDown(1.5);
+      doc.font('ChineseBold').fontSize(13).fillColor(colors.primary).text('认识自己 · 发现方向 · 自主发展',{align:'center'});
+      doc.font('Chinese').fontSize(10).fillColor(colors.lightText).text('Self-Awareness · Exploration · Personal Growth',{align:'center'});
+      doc.moveDown(1.5);
+      doc.fontSize(10).text('本报告基于大五人格理论、自我报告与预设评分规则，仅供个人发展参考，不作为临床诊断、能力认证或职业适配预测。',{align:'center',lineGap:3});
+      doc.moveDown(1.3);
+      doc.fontSize(10).fillColor(colors.text).text('www.aicocreatelife.com\nwww.aibschool.us',{align:'center',lineGap:3});
 
       // ============ 目录 ============
       newPage();

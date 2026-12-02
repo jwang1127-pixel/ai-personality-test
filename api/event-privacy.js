@@ -17,7 +17,7 @@ module.exports = async (req, res) => {
   const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
   const eventId=body.eventId||'EVENT-001';
   if(!['EVENT-001',event.id].includes(eventId)) return res.status(400).json({error:'活动编号无效'});
-  if(!TEST_PREVIEW) return res.status(409).json({error:'预览环境不接收资料请求'});
+  if(!TEST_PREVIEW||!event.opens) return res.status(409).json({error:'预览环境不接收资料请求'});
   if(body.email!=='events-v2-e2e-20261202@example.com'||eventId!==event.id||body.type!=='Access')return res.status(403).json({error:'仅接受指定内部测试资料'});
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
   if (typeof body.website === 'string' && body.website.length > 0) return res.status(200).json({success:true,message:'申请已收到'});

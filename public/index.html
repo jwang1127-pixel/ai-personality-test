@@ -750,11 +750,11 @@
                 
                 <div class="dimension-preview">
                     <div class="dimension-header">
-                        <span class="dimension-name">🧘 情绪稳定</span>
-                        <span class="dimension-score">${100 - scores.neuroticism}%</span>
+                        <span class="dimension-name">🧘 情绪稳定性</span>
+                        <span class="dimension-score">${120 - scores.neuroticism}分</span>
                     </div>
-                    <div class="score-bar"><div class="score-fill" style="width: ${100 - scores.neuroticism}%"></div></div>
-                    <div class="preview-text">${getShortDescription('emotionalStability', 100 - scores.neuroticism)}</div>
+                    <div class="score-bar"><div class="score-fill" style="width: ${120 - scores.neuroticism}%"></div></div>
+                    <div class="preview-text">${getShortDescription('emotionalStability', 120 - scores.neuroticism)}</div>
                     
                 </div>
             `;
@@ -818,9 +818,9 @@
                     low: "您更注重效率和结果"
                 },
                 emotionalStability: {
-                    high: "您具有出色的情绪稳定性和抗压能力",
-                    medium: "您的情绪状态整体稳定",
-                    low: "您对环境变化较为敏感"
+                    high: "自我报告显示较强的平静倾向",
+                    medium: "自我报告显示中间范围的情绪反应倾向",
+                    low: "自我报告显示较强的压力敏感倾向"
                 }
             };
             return descriptions[dimension]?.[level] || "您在这个维度展现独特特质";

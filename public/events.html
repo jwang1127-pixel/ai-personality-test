@@ -63,7 +63,7 @@ document.getElementById('eventSubtitle').textContent=e.subtitle;
 document.getElementById('eventFormat').textContent=e.format;
 document.getElementById('eventDetails').textContent=[e.date||'日期待定',e.time||'时间待定',e.duration,'主持：'+e.host,e.guests.length?'分享嘉宾：'+e.guests.join('、'):'分享嘉宾待确认'].join(' ｜ ');
 const choices=document.getElementById('eventTopics');choices.replaceChildren();e.topics.forEach(topic=>{const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.name='topics';input.value=topic;label.append(input,document.createTextNode(topic));choices.append(label);});
-if(e.opens){document.getElementById('registrationPanel').hidden=false;document.getElementById('eventNotice').hidden=true;}
+if(e.full){document.getElementById('eventNotice').querySelector('h2').textContent='本场活动名额已满';document.getElementById('eventNotice').querySelector('p').textContent='感谢您的关注，报名已自动停止。';}else if(e.opens){document.getElementById('registrationPanel').hidden=false;document.getElementById('eventNotice').hidden=true;}
 }catch{document.getElementById('eventNotice').querySelector('p').textContent='暂时无法读取活动安排，报名未开放。';}})();
 const form=document.getElementById('eventForm'),btn=document.getElementById('submitBtn'),result=document.getElementById('result');
 form.addEventListener('submit',async(e)=>{

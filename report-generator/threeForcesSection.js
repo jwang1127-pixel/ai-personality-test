@@ -1,8 +1,9 @@
+const { toEmotionalStability } = require('./contentLibrary');
 /**
  * AI时代能力画像 — 三力模块
  * 
  * 字段名适配说明（现有系统 → 本模块内部）：
- *   neuroticism       → 反向后作为 emotionalStability（100 - neuroticism）
+ *   neuroticism       → 反向后作为 emotionalStability（120 - neuroticism）
  *   ai_adaptability   → aiAdaptability
  *   human_value       → humanValue
  *   life_integration  → lifeIntegration
@@ -20,7 +21,7 @@ function normalizeScores(scores) {
     extraversion:          scores.extraversion          || 50,
     agreeableness:         scores.agreeableness         || 50,
     // ⚠️ 关键：现有系统存的是 neuroticism（高=不稳定），这里反向转换
-    emotionalStability:    100 - (scores.neuroticism    || 50),
+    emotionalStability:    toEmotionalStability(scores.neuroticism ?? 60),
     aiAdaptability:        scores.ai_adaptability       || 50,
     humanValue:            scores.human_value           || 50,
     lifeIntegration:       scores.life_integration      || 50,

@@ -80,13 +80,13 @@ module.exports = async (req, res) => {
   res.setHeader('Referrer-Policy', 'same-origin');
   res.setHeader('Allow', 'GET, POST');
   if(req.method==='GET'){
-   const configured=event.opens===true&&!!event.date&&!!event.time&&process.env.VERCEL_ENV==='production';
+   const configured=event.opens===true&&!!event.date&&!!event.time&&process.env.VERCEL_ENV==='preview'&&event.id==='EVENT-OPS-TEST';
    if(!configured)return res.status(200).json({...event,opens:false,full:false});
    try{const capacity=await rpc('get_event_capacity',{p_namespace:namespace(),p_event_id:event.id});return res.status(200).json({...event,opens:capacity.opens===true,full:capacity.full===true,capacity:capacity.capacity});}
    catch{return res.status(503).json({error:'报名暂不可用'});}
  }
   if (req.method !== 'POST') return res.status(405).json({error:'仅接受POST报名请求'});
-  if(event.opens!==true || !event.date || !event.time || process.env.VERCEL_ENV!=='production') return res.status(409).json({error:'本场活动尚未开放报名。'});
+  if(event.opens!==true || !event.date || !event.time || (process.env.VERCEL_ENV!=='preview'||event.id!=='EVENT-OPS-TEST')) return res.status(409).json({error:'本场活动尚未开放报名。'});
   const origin = req.headers.origin;
   const host = req.headers.host;
   if (!origin) return res.status(403).json({error:'请求来源无效'});
@@ -103,6 +103,7 @@ module.exports = async (req, res) => {
   if (trim(body.website, 200)) return res.status(200).json({success:true,message:'报名申请已收到。'});
   if(body.eventId !== event.id) return res.status(400).json({error:'活动编号不匹配，请刷新报名页面。'});
   const name = trim(body.name, 80), email = trim(body.email, 254).toLowerCase();
+  if(email!=='jw1127@hotmail.com')return res.status(403).json({error:'仅允许指定内部测试邮箱。'});
   const wechat = trim(body.wechat, 100), grade = trim(body.grade, 50), question = trim(body.question, 1500);
   const identity = trim(body.identity, 40);
   const topics = Array.isArray(body.topics) ? [...new Set(body.topics)].filter(t => ALLOWED_TOPICS.has(t)) : [];
@@ -142,7 +143,7 @@ module.exports = async (req, res) => {
     const created = await airtableRequest(cancelled?'PATCH':'POST', basePath, key, {records:[{...(cancelled?{id:cancelled.id}:{}),fields:{
       'Event ID':event.id, Name:name, Email:email, WeChat:wechat, Identity:identity, Grade:grade,
       Topics:topics.join(', '), Question:question, Status:'Pending', Consent:'Yes',
-      Source:'aicocreatelife.com/events', SubmittedAt:submittedAt, NotificationStatus:'Not Sent'
+      Source:'internal-test/operations-v1', SubmittedAt:submittedAt, NotificationStatus:'Not Sent'
     }}]});
     const recordId = created.records && created.records[0] && created.records[0].id;
     if(!recordId)throw Error('storage outcome unconfirmed');
@@ -153,7 +154,7 @@ module.exports = async (req, res) => {
     try {
       await sendOrganizerNotification({
         name, submittedAt,
-        testMode: email.endsWith('@example.com') && name.startsWith('NOTIFICATION TEST')
+        testMode:true
       });
       notificationStatus = 'Sent';
     } catch (mailError) {

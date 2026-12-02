@@ -255,7 +255,7 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
       const leftMark = path.join(__dirname, '../public/brand/ai-cocreate-life.png');
       const rightMark = path.join(__dirname, '../public/brand/ai-b-school.png');
       doc.image(leftMark, 68, 52, {fit:[205,116],align:'center',valign:'center'});
-      doc.image(rightMark, 322, 52, {fit:[205,116],align:'center',valign:'center'});
+      doc.image(rightMark, 350.5, 79, {fit:[148,62],align:'center',valign:'center'});
       doc.moveTo(50, 184).lineTo(doc.page.width-50,184).lineWidth(1).strokeColor(colors.border).stroke();
       doc.x=50;doc.y=212;
       doc.font('ChineseBold').fontSize(25).fillColor(colors.primary).text('AI时代人格与发展测评报告',{align:'center'});

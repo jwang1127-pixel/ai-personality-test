@@ -129,7 +129,7 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
            .text('综合指数分析 / Comprehensive Indices Analysis', 50);
         doc.moveDown(0.5);
         doc.font('Chinese').fontSize(11).fillColor(colors.lightText)
-           .text('以下衍生指数为您的人格特质提供额外洞察：\nThese derived indices provide additional insights into your personality profile:', 50, doc.y, { lineGap: 4 });
+           .text('以下为预设规则计算的探索性指标，仅供反思，不代表经过独立验证的能力测量。\nExploratory rule-based indices for reflection, not validated ability measures.', 50, doc.y, { lineGap: 4 });
         doc.moveDown(2);
         
         const indices = [
@@ -152,7 +152,7 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
           
           // 指数名称（双语）
           doc.font('ChineseBold').fontSize(16).fillColor(colors.primary)
-             .text(`${indexData.icon} ${indexData.nameZh}`, 50);
+             .text(indexData.nameZh, 50);
           doc.font('ChineseBold').fontSize(12).fillColor(colors.lightText)
              .text(indexData.name, 50);
           doc.font('ChineseBold').fontSize(14).fillColor(colors.secondary)
@@ -256,7 +256,9 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
       doc.moveDown(0.3);
       doc.fontSize(22).fillColor(colors.secondary)
         .text('Personality Report', { align: 'center' });
-      doc.moveDown(3);
+      doc.moveDown(1);
+      doc.font('ChineseBold').fontSize(13).fillColor(colors.primary).text('AI COCREATE LIFE | AI B SCHOOL', {align:'center'});
+      doc.moveDown(2);
       
       doc.font('Chinese').fontSize(14).fillColor(colors.text)
         .text(`姓名：${userData.name || '未填写'}`, { align: 'center' });
@@ -266,7 +268,9 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
       
       doc.fontSize(12).fillColor(colors.lightText)
         .text('本报告基于 OCEAN 人格模型，为您呈现全面的个性特征分析、', { align: 'center' });
-      doc.text('职业建议和个性化发展计划。', { align: 'center' });
+      doc.text('职业探索方向和个性化发展计划。', { align: 'center' });
+      doc.moveDown(1);
+      doc.fontSize(10).text('基于自我报告与预设规则，仅供个人发展参考。内容描述可能的倾向，不是临床诊断、能力认证或职业适配预测。', {align:'center',lineGap:3});
 
       // ============ 目录 ============
       newPage();
@@ -279,8 +283,8 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
         { titleZh: '    2. 尽责性维度', titleEn: '    2. Conscientiousness Dimension', page: 6 },
         { titleZh: '    3. 外向性维度', titleEn: '    3. Extraversion Dimension', page: 7 },
         { titleZh: '    4. 宜人性维度', titleEn: '    4. Agreeableness Dimension', page: 8 },
-        { titleZh: '    5. 情绪稳定性维度', titleEn: '    5. Emotional Stability Dimension', page: 9 },
-        { titleZh: 'III. 职业推荐', titleEn: 'III. Career Recommendations', page: 10 },
+        { titleZh: '    5. 情绪敏感性维度', titleEn: '    5. Neuroticism Dimension', page: 9 },
+        { titleZh: 'III. 职业探索方向', titleEn: 'III. Career Exploration', page: 10 },
         { titleZh: 'IV. 综合指数分析', titleEn: 'IV. Comprehensive Indices Analysis', page: 11 },
         { titleZh: 'V. 30天发展计划', titleEn: 'V. 30-Day Development Plan', page: 14 },
         { titleZh: 'VI. 资源和下一步', titleEn: 'VI. Resources & Next Steps', page: 17 }
@@ -323,13 +327,13 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
         { key: 'conscientiousness', zh: '尽责性', en: 'Conscientiousness' },
         { key: 'extraversion', zh: '外向性', en: 'Extraversion' },
         { key: 'agreeableness', zh: '宜人性', en: 'Agreeableness' },
-        { key: 'neuroticism', zh: '神经质', en: 'Neuroticism' }
+        { key: 'neuroticism', zh: '情绪敏感性', en: 'Neuroticism' }
       ];
 
       const scores = traits.map(t => (userData.scores && userData.scores[t.key]) || 50);
 
       doc.font('Chinese').fontSize(12).fillColor(colors.text)
-        .text('以下是您的 Big Five 人格维度得分概览，每个维度反映了您在该特质上的倾向程度。', 
+        .text('以下是您的 Big Five 人格维度得分概览，每个维度反映了自我报告中的特质倾向。情绪敏感性分数越高，表示对压力及负面情绪的敏感倾向越强。', 
               { align: 'left', lineGap: 4 });
       doc.moveDown(2);
 
@@ -367,7 +371,7 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
         { zh: '尽责性', en: 'Conscientiousness', desc: '组织能力和目标导向程度' },
         { zh: '外向性', en: 'Extraversion', desc: '从外部互动中获取能量的程度' },
         { zh: '宜人性', en: 'Agreeableness', desc: '合作态度和共情水平' },
-        { zh: '情绪稳定性', en: 'Emotional Stability', desc: '情绪调节和压力韧性' }
+        { zh: '情绪敏感性', en: 'Neuroticism', desc: '对压力及负面情绪的敏感倾向' }
       ];
 
       dimensionData.forEach((dim, i) => {
@@ -401,7 +405,7 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
         newPage();
         
         doc.font('ChineseBold').fontSize(20).fillColor(colors.primary)
-          .text(`${dimension.name} (${trait.en})`, { align: 'left' });
+          .text(`${trait.zh} (${trait.en})`, { align: 'left' });
         doc.moveDown(0.3);
         
         doc.font('Chinese').fontSize(12).fillColor(colors.lightText)
@@ -413,21 +417,21 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
         doc.moveDown(2);
 
         doc.font('ChineseBold').fontSize(14).fillColor(colors.text)
-          .text('核心特征 / Core Traits');
+          .text('可能的核心特征 / Possible Core Traits');
         doc.moveDown(0.5);
         doc.font('Chinese').fontSize(11).fillColor(colors.text)
           .text(segment.coreTraits, { align: 'justify', lineGap: 4 });
         doc.moveDown(2);
 
         doc.font('ChineseBold').fontSize(14).fillColor(colors.text)
-          .text('具体行为表现 / Specific Behaviors');
+          .text('可能的行为表现 / Possible Behaviors');
         doc.moveDown(0.5);
         doc.font('Chinese').fontSize(11).fillColor(colors.text)
           .text(segment.specificBehaviors, { align: 'justify', lineGap: 4 });
         doc.moveDown(2);
 
         doc.font('ChineseBold').fontSize(14).fillColor(colors.text)
-          .text('AI 时代优势 / AI Era Advantages');
+          .text('潜在AI时代优势 / Potential AI Era Advantages');
         doc.moveDown(0.5);
         doc.font('Chinese').fontSize(11).fillColor(colors.text)
           .text(segment.aiAdvantages, { align: 'justify', lineGap: 4 });
@@ -446,42 +450,22 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
 
       // ============ 职业推荐 ============
       newPage();
-      addSectionHeader('职业推荐 / Career Recommendations', 
-                       '基于您的 Big Five 人格特质，以下职业与您的优势高度契合：\nBased on your Big Five personality profile, these careers align highly with your strengths:');
-
+      addSectionHeader('职业探索方向 / Career Exploration',
+        '以下方向仅供探索，请结合兴趣、技能、教育背景与实际项目经验判断。\nExplore these directions alongside interests, skills, education and real project experience.');
       const careers = generateCareerRecommendations(userData.scores || {});
-      
       careers.forEach((career, i) => {
-        const boxY = doc.y;
-        const boxH = 120;
-        
-        doc.roundedRect(50, boxY, 495, boxH, 8)
-          .strokeColor(colors.border)
-          .lineWidth(1)
-          .stroke();
-        
-        doc.font('ChineseBold').fontSize(13).fillColor(colors.text)
-          .text(`${i + 1}. ${career.title}`, 70, boxY + 15);
-        
-        doc.font('ChineseBold').fontSize(12).fillColor(colors.green)
-          .text(`匹配度 / Match: ${career.match}%`, 430, boxY + 15);
-        
-        // 中文描述
-        doc.font('Chinese').fontSize(10).fillColor(colors.text)
-          .text(career.descriptionZh, 70, boxY + 40, { width: 460 });
-        
-        // 英文描述
-        doc.font('Chinese').fontSize(9).fillColor(colors.lightText)
-          .text(career.descriptionEn, 70, boxY + 58, { width: 460 });
-        
-        // AI影响（双语）
-        doc.font('Chinese').fontSize(9).fillColor(colors.secondary)
-          .text(`AI影响 / AI Impact: ${career.aiImpactZh}\n${career.aiImpactEn}`, 70, boxY + 78);
-        
-        doc.font('Chinese').fontSize(9).fillColor(colors.lightText)
-          .text(`关键技能 / Key Skills: ${career.skills.join(', ')}`, 70, boxY + 98);
-        
-        doc.moveDown(8.5);
+        newPageIfNeeded(145);
+        const boxY=doc.y, boxH=130;
+        doc.roundedRect(50,boxY,495,boxH,8).strokeColor(colors.border).lineWidth(1).stroke();
+        doc.font('ChineseBold').fontSize(13).fillColor(colors.text).text(career.title,70,boxY+12,{width:455});
+        doc.moveDown(0.4);
+        doc.font('Chinese').fontSize(10).fillColor(colors.text).text(career.descriptionZh,70,doc.y,{width:455,lineGap:2});
+        doc.fontSize(9).fillColor(colors.lightText).text(career.descriptionEn,70,doc.y,{width:455,lineGap:2});
+        doc.moveDown(0.3);
+        doc.fillColor(colors.secondary).text('AI应用示例 / AI Example: '+career.aiImpactZh+'\n'+career.aiImpactEn,70,doc.y,{width:455,lineGap:2});
+        doc.moveDown(0.3);
+        doc.fillColor(colors.lightText).text('可探索技能 / Skills to Explore: '+career.skills.join(', '),70,doc.y,{width:455,lineGap:2});
+        doc.x=50;doc.y=boxY+boxH+12;
       });
 
       // ============ 添加衍生指数部分 ============
@@ -543,25 +527,20 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
         doc.moveDown(1.2);
       });
 
-      doc.moveDown(1);
-      const tipBoxY = doc.y;
-      doc.roundedRect(50, tipBoxY, 495, 100, 8)
-        .strokeColor(colors.orange)
-        .lineWidth(2)
-        .stroke();
-
-      doc.font('ChineseBold').fontSize(12).fillColor(colors.orange)
-        .text('💡 实践建议 / Practice Tips', 70, tipBoxY + 15);
-
-      doc.font('Chinese').fontSize(9).fillColor(colors.text)
-        .text('• 每晚睡前花5分钟回顾当天进展，庆祝小胜利\n  Spend 5 minutes before bed reviewing daily progress and celebrating small wins', 
-              70, tipBoxY + 38, { width: 450, lineGap: 2 });
-      doc.font('Chinese').fontSize(9).fillColor(colors.text)
-        .text('• 使用AI助手（ChatGPT/Claude）作为每日反思伙伴\n  Use AI assistants (ChatGPT/Claude) as daily reflection partners', 
-              70, tipBoxY + 62, { width: 450, lineGap: 2 });
-      doc.font('Chinese').fontSize(9).fillColor(colors.text)
-        .text('• 如遇困难，优先调整策略而非自我批评\n  When encountering difficulties, prioritize adjusting strategies over self-criticism', 
-              70, tipBoxY + 82, { width: 450, lineGap: 2 });
+      const practiceTips=[
+        '• 每晚睡前花5分钟回顾当天进展，庆祝小胜利\nSpend 5 minutes before bed reviewing daily progress and celebrating small wins',
+        '• 使用AI助手（ChatGPT/Claude）作为每日反思伙伴\nUse AI assistants (ChatGPT/Claude) as daily reflection partners',
+        '• 如遇困难，优先调整策略而非自我批评\nWhen encountering difficulties, prioritize adjusting strategies over self-criticism'
+      ];
+      doc.font('Chinese').fontSize(9);
+      const tipHeight=46+practiceTips.reduce((h,t)=>h+doc.heightOfString(t,{width:450,lineGap:2})+6,0);
+      newPageIfNeeded(tipHeight+12);
+      const tipBoxY=doc.y;
+      doc.roundedRect(50,tipBoxY,495,tipHeight,8).strokeColor(colors.orange).lineWidth(1.5).stroke();
+      doc.font('ChineseBold').fontSize(12).fillColor(colors.orange).text('实践建议 / Practice Tips',70,tipBoxY+12,{width:450});
+      doc.moveDown(0.4);
+      practiceTips.forEach(t=>{doc.font('Chinese').fontSize(9).fillColor(colors.text).text(t,70,doc.y,{width:450,lineGap:2});doc.moveDown(0.4);});
+      doc.x=50;doc.y=tipBoxY+tipHeight+8;
 
       // ============ AI时代能力画像：三力章节 ============
       if (threeForcesContent) {
@@ -577,7 +556,7 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
       const resources = generateResources();
 
       doc.font('ChineseBold').fontSize(13).fillColor(colors.text)
-        .text('📚 书籍推荐 / Recommended Books');
+        .text('书籍推荐 / Recommended Books');
       doc.moveDown(0.5);
       resources.books.forEach(book => {
         doc.font('Chinese').fontSize(9.5).fillColor(colors.text)
@@ -586,7 +565,7 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
       doc.moveDown(2);
 
       doc.font('ChineseBold').fontSize(13).fillColor(colors.text)
-        .text('🎓 在线课程 / Online Courses');
+        .text('在线课程 / Online Courses');
       doc.moveDown(0.5);
       resources.courses.forEach(course => {
         doc.font('Chinese').fontSize(9.5).fillColor(colors.text)
@@ -595,7 +574,7 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
       doc.moveDown(2);
 
       doc.font('ChineseBold').fontSize(13).fillColor(colors.text)
-        .text('🤖 AI工具 / AI Tools');
+        .text('AI工具 / AI Tools');
       doc.moveDown(0.5);
       resources.aiTools.forEach(tool => {
         doc.font('Chinese').fontSize(9.5).fillColor(colors.text)
@@ -604,14 +583,13 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
       doc.moveDown(3);
 
       doc.font('ChineseBold').fontSize(11).fillColor(colors.orange)
-        .text('💡 记住 / Remember:');
+        .text('记住 / Remember:');
       doc.moveDown(0.5);
       doc.font('Chinese').fontSize(10).fillColor(colors.text)
         .text('您的个性是您的基础，而非限制。利用这些洞察来发挥优势并培养新能力。\nYour personality is your foundation, not your limitation. Use these insights to build on your strengths and develop new capabilities.', 
               { lineGap: 4 });
 
-      newPageIfNeeded(150);
-      doc.moveDown(1);
+      newPage();
       doc.font('ChineseBold').fontSize(12).fillColor(colors.primary).text('继续探索 / Continue your development');
       doc.font('Chinese').fontSize(10).fillColor(colors.text).text('欢迎参加第二项免费测评：AI时代能力重构自测。\nhttps://www.aicocreatelife.com/capability-test.html\n本报告基于自我报告及预设评分规则，仅供个人发展参考，不是临床诊断或客观能力认证。\nJames Wang/王青平\nAI COCREATE LIFE · AI B SCHOOL\n邮箱：jw1127@hotmail.com\n微信：wangqingping_us\nwww.aicocreatelife.com · www.aibschool.us', {lineGap:4});
  

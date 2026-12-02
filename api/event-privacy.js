@@ -6,11 +6,13 @@ module.exports = async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   if (req.method !== 'POST') return res.status(405).json({error:'仅接受POST'});
   const origin = req.headers.origin;
+  if (!origin) return res.status(403).json({error:'请求来源无效'});
   if (origin) {
-    try { if (new URL(origin).host !== req.headers.host) return res.status(403).json({error:'请从网页提交'}); }
+    try { if (new URL(origin).host !== req.headers.host || new URL(origin).protocol !== 'https:') return res.status(403).json({error:'请从网页提交'}); }
     catch (_) { return res.status(403).json({error:'请求来源无效'}); }
   }
   if (!String(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) return res.status(415).json({error:'请从网页提交'});
+  if(Number(req.headers['content-length']||0)>4096||JSON.stringify(req.body||{}).length>4096)return res.status(413).json({error:'提交内容过长'});
   const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
   const eventId=body.eventId||'EVENT-001';
   if(!['EVENT-001',event.id].includes(eventId)) return res.status(400).json({error:'活动编号无效'});
@@ -28,7 +30,7 @@ module.exports = async (req, res) => {
       const request=https.request({hostname:'api.airtable.com',path:'/v0/'+encodeURIComponent(base)+'/'+encodeURIComponent(table),method:'POST',timeout:9000,
         headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','Content-Length':Buffer.byteLength(payload)}},response=>{
         let data='';response.on('data',c=>{data+=c;if(data.length>16000)response.destroy()});
-        response.on('end',()=>{if(response.statusCode===200)return resolve(true);reject(new Error('Airtable status '+response.statusCode))});
+        response.on('end',()=>{if(response.statusCode===200||response.statusCode===201)return resolve(true);reject(new Error('Airtable status '+response.statusCode))});
       });
       request.on('error',reject);request.on('timeout',()=>request.destroy(new Error('Timeout')));request.end(payload);
     });

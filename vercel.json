@@ -12,8 +12,12 @@
     },
     "api/assessment-v2.js": {
       "memory": 1024,
-      "maxDuration": 60,
+      "maxDuration": 120,
       "includeFiles": "public/brand/**"
+    },
+    "api/event-register.js": {
+      "memory": 1024,
+      "maxDuration": 60
     }
   },
   "routes": [

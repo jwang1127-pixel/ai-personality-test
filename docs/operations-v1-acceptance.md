@@ -1,0 +1,10 @@
+# Operations v1 release gates
+
+- No changes to production until actual preview email and registration tests pass. Never merge the operations-v1-e2e fixture branch.
+- Actual mail delivery must be confirmed by the recipient; provider acceptance alone is not delivery. Review aggregate quota logs and Airtable statuses without copying personal data into logs. Unknown provider outcomes retain quota; do not retry blindly.
+- EVENT-002 stays closed until date, time, platform and organizer approval are confirmed. Default in-person cap 25, online 50; database capacity is authoritative. Configure a new event ID and capacity before opening.
+- Manual approval/cancellation: verify the exact event and Airtable record ID and current seat state. For approval update the Airtable Status to Approved, then call private.admin_set_event_seat_status(namespace,event_id,record_id,'approved'). For cancellation update Airtable Status to Cancelled first, then call the same function with 'cancelled'. Verify both states and remaining capacity. If either fails, stop and reconcile; never release a seat based solely on an unconfirmed write. This is an operator procedure, not an automatic Airtable sync. Cancelled applications must register again to reserve a seat.
+- Reserved seats with uncertain storage outcomes must be reconciled against Airtable before release. No bulk deletion or automatic release of uncertain writes.
+- Before production release confirm there are no unresolved legacy paid Stripe checkout obligations; retired assessment APIs return 410. Do not count internal fixture records as commercial use.
+- Ensure production assessment email enable switch is explicitly set only after acceptance; keep preview restricted. Preserve community and historical activity records. Verify all relevant pages after release and monitor runtime errors.
+- Budget: Pro $20 base, $5 additional spend target as selected by owner; notifications do not guarantee a hard cap. Do not enable paid add-ons or change protection settings.

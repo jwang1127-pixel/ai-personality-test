@@ -123,7 +123,6 @@ module.exports = async (req, res) => {
     // Database is the authority for capacity; existing Airtable records can be reconciled without a second registration.
     const formula = 'AND(LOWER({Email})=' + JSON.stringify(email) + ',{Event ID}=' + JSON.stringify(event.id) + ')';
     const lookupPath = basePath + '?maxRecords=1&filterByFormula=' + encodeURIComponent(formula);
-    const existing = await airtableRequest('GET', lookupPath, key);
     const seat=await rpc('reserve_event_seat',{p_namespace:namespace(),p_event_id:event.id,p_email_hash:hash(email,'event-email')});
     if(seat.decision==='closed')return res.status(409).json({error:'本场活动尚未开放报名。'});
     if(seat.decision==='full')return res.status(409).json({full:true,error:'本场活动报名名额已满，感谢您的关注！'});
@@ -131,6 +130,7 @@ module.exports = async (req, res) => {
     if(seat.decision==='processing')return res.status(409).json({error:'该申请正在核对，请勿重复提交；如有疑问请联系主办方。'});
     if(seat.decision!=='allowed'||!seat.reservationId)throw Error('seat unavailable');
     reservationId=seat.reservationId;
+    const existing = await airtableRequest('GET', lookupPath, key);
     if(existing.records&&existing.records.length&&String(existing.records[0].fields?.Status||'').toLowerCase()!=='cancelled'&&String(existing.records[0].fields?.Status||'').toLowerCase()!=='canceled'){
       storageConfirmed=true;
       if(!await finalize('pending',existing.records[0].id))throw Error('seat reconciliation required');

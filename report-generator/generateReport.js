@@ -209,7 +209,8 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
       // ============ 三力：提前计算 + 生成本地规则内容 ============
       // 必须在 PDF 渲染前完成，否则内容无法嵌入
       const threeForces = calculateThreeForces(userData.scores);
-      const threeForcesContent = await generateThreeForcesContent(userData, threeForces);
+      const localContent = await generateThreeForcesContent(userData, threeForces);
+      const threeForcesContent = localContent + (typeof userData.aiAdvice==='string' && userData.aiAdvice ? '\n\n【AI辅助人生规划与目标设定建议】\n以下补充建议由生成式AI根据三力得分及思维类型生成，供本人判断与选择。\n'+userData.aiAdvice : '\n\n【生成方式】本报告采用本地评分及规则解释，未包含外部生成式AI建议。');
       console.log('Three forces rule-based content generated');
 
       // ============ 字体设置 ============

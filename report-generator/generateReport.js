@@ -206,18 +206,11 @@ async function generatePersonalityReport(userData = {}, outputPath = './personal
       // 计算衍生指数
       const derivedIndices = calculateDerivedIndices(userData.scores);
 
-      // ============ 三力：提前计算 + 预生成 Claude 内容 ============
+      // ============ 三力：提前计算 + 生成本地规则内容 ============
       // 必须在 PDF 渲染前完成，否则内容无法嵌入
       const threeForces = calculateThreeForces(userData.scores);
-      let threeForcesContent = null;
-      try {
-        console.log('🧠 开始生成三力画像内容...');
-        threeForcesContent = await generateThreeForcesContent(userData, threeForces);
-        console.log('✅ 三力内容生成成功');
-      } catch (tfErr) {
-        console.error('⚠️ 三力内容生成失败，将跳过该章节:', tfErr.message);
-        console.error('⚠️ 三力错误堆栈:', tfErr.stack);
-      }
+      const threeForcesContent = await generateThreeForcesContent(userData, threeForces);
+      console.log('Three forces rule-based content generated');
 
       // ============ 字体设置 ============
       console.log('🔍 当前工作目录:', process.cwd());

@@ -8,3 +8,6 @@
 - Before production release confirm there are no unresolved legacy paid Stripe checkout obligations; retired assessment APIs return 410. Do not count internal fixture records as commercial use.
 - Ensure production assessment email enable switch is explicitly set only after acceptance; keep preview restricted. Preserve community and historical activity records. Verify all relevant pages after release and monitor runtime errors.
 - Budget: Pro $20 base, $5 additional spend target as selected by owner; notifications do not guarantee a hard cap. Do not enable paid add-ons or change protection settings.
+
+- 2026-12-02 acceptance: report mail and event notification received by owner; database and Airtable confirmed. Personality PDF previously skipped the three-forces section due to insufficient external AI credits. Use local score-based interpretations, unchanged scoring, explicit exploratory disclaimer; missing section must fail generation rather than silently deliver an incomplete report. Retest the updated PDF before release. No new paid API dependency.
+- The internal event record was approved and then cancelled in both systems; capacity returned from zero to one. Preserve labelled internal records, not SOU evidence.

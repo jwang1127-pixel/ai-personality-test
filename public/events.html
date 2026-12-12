@@ -54,14 +54,17 @@
 </section>
 <section class="panel"><h2>活动之外，自愿探索</h2><p>报名不要求完成AI测评，也不要求加入社群。</p><div class="links"><a href="/">体验现有AI测评</a><a href="/community">AI CoCreate Life会员社区（自愿加入）</a><a href="https://aibschool.us" rel="noopener">了解AI B School</a></div><p class="hint">会员社区向18岁及以上成人提供免费注册及人工审核，报名活动不会自动加入社区。注册前请先阅读<a href="/community-rules.html">社区规则与隐私说明</a>。</p></section>
 </main>
-<footer><div class="footer-brand-en">AI COCREATE LIFE</div><div class="footer-brand-zh">AI共创人生 · AI B School</div><p>James Wang/王青平 · <a href="mailto:jw1127@hotmail.com">jw1127@hotmail.com</a> · 微信：wangqingping_us</p></footer>
+<footer><div class="footer-brand-zh">AI B School</div><p>James Wang/王青平 · <a href="mailto:jw1127@hotmail.com">jw1127@hotmail.com</a> · 微信：wangqingping_us</p></footer>
 <script>
 let activeEvent=null;
 (async()=>{try{const r=await fetch('/api/event-register',{cache:'no-store'});if(!r.ok)throw Error('config');const e=await r.json();activeEvent=e;
 document.getElementById('eventTitle').textContent=e.title;
 document.getElementById('eventSubtitle').textContent=e.subtitle;
 document.getElementById('eventFormat').textContent=e.format;
-document.getElementById('eventDetails').textContent=[e.date||'日期待定',e.time||'时间待定',e.duration,'主持：'+e.host,e.guests.length?'分享嘉宾：'+e.guests.join('、'):'分享嘉宾待确认'].join(' ｜ ');
+const details=document.getElementById('eventDetails');
+const schedule=Array.isArray(e.schedule)&&e.schedule.length?e.schedule:[e.date||'日期待定',e.time||'时间待定'];
+details.replaceChildren();
+[...schedule,[e.duration,'主持：'+e.host,e.guests.length?'分享嘉宾：'+e.guests.join('、'):'分享嘉宾待确认'].join(' ｜ ')].forEach((line,i)=>{if(i)details.append(document.createElement('br'));details.append(document.createTextNode(line));});
 const choices=document.getElementById('eventTopics');choices.replaceChildren();e.topics.forEach(topic=>{const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.name='topics';input.value=topic;label.append(input,document.createTextNode(topic));choices.append(label);});
 if(e.full){document.getElementById('eventNotice').querySelector('h2').textContent='本场活动名额已满';document.getElementById('eventNotice').querySelector('p').textContent='感谢您的关注，报名已自动停止。';}else if(e.opens){document.getElementById('registrationPanel').hidden=false;document.getElementById('eventNotice').hidden=true;}
 }catch{document.getElementById('eventNotice').querySelector('p').textContent='暂时无法读取活动安排，报名未开放。';}})();

@@ -44,7 +44,8 @@ function sendOrganizerNotification({name, submittedAt, testMode}) {
     text: [
       testMode ? '这是系统测试记录，不是真实报名。' : '网站收到一份新的活动报名申请。',
       '活动：' + event.title + ' (' + event.id + ')',
-      '时间：' + event.date + ' ' + event.time,
+      '活动时间：',
+      ...(Array.isArray(event.schedule) && event.schedule.length ? event.schedule : [event.date + ' ' + event.time]),
       '报名者：' + name,
       '提交时间（UTC）：' + submittedAt,
       '请登录 Airtable → AI Personality Test Data → Event Registrations 查看详情。',
